@@ -46,6 +46,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .d{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 0;font-weight:700;display:flex;flex-direction:column;align-items:center;font-size:15px}
 .d small{font-weight:500;color:var(--sub);font-size:11px}.d.off{opacity:.45;cursor:default}.d.ok{border-color:var(--ok)}.d.ok small{color:var(--ok)}
 .d.lk{opacity:.5;cursor:default}
+/* 순차 잠금: 안내 한 줄 + 잠긴 Day 카드(자물쇠) */
+.chainbar{display:flex;align-items:center;gap:7px;margin:0 0 4px;padding:9px 12px;border-radius:13px;background:var(--acl);color:var(--ac);font-size:13.5px;font-weight:700;line-height:1.4;word-break:keep-all;text-wrap:balance}
+.chainbar .svg{width:17px;height:17px}
+.d{justify-content:center}
+.d.seq{opacity:.62;background:var(--bg);border-style:dashed;cursor:pointer}
+.d.seq .dlock{display:block;width:16px;height:16px;color:var(--sub);margin:0 0 1px}
+.d.seq .dlock .svg{width:16px;height:16px}
+.d.seq small{color:var(--sub)}
 .b{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--ac);padding:8px 0;font-weight:600;font-size:15px}
 .b .svg{width:18px;height:18px}
 .back{margin:0 0 4px}
@@ -204,7 +212,7 @@ body.m-open{overflow:hidden}
 body.has-nav #app{padding-bottom:100px}
 body.has-nav #ft{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #ft{text-align:center;color:var(--sub);font-weight:600;padding:4px 0 28px;font-size:13px}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:#14213d;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:#14213d;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 /* ============ v3: 다크 트로피 카드 + 수집 도감 ============ */
@@ -343,14 +351,15 @@ body.trophy-on #app{padding-bottom:26px}
 /* =====================================================================
    필수 동사 500 · 25일 암기 (final · Day 1~25 500동사 완전판)
    - 원본 BMYNG/vaca-500 Day 1~25 데이터(단어 500·예문·직독해석·혼동군 cf·오답 보기 w[5]·유형 3종) 100% 보존
-   - v3 기능 전체 보존 + 기존 학생 기록(v500·v500n·v500c) 호환(읽기 전용 참조)·자동 이관
+   - v3 기능 전체 보존 + 기존 학생 기록(v500·v500n·v500c·v500_cert·v500_review)은 삭제하지 않고 그대로 보존
+   - 시즌 2(새 출발): Day 1은 누구나 열림 · Day 2~25는 Day N-1을 100점 통과하면 하나씩 열리는 순차 잠금(v500_s2_* 키)
    - 수료증 글씨/이스케이프/이모지 → Noto Sans KR + escapeHtml + 인라인 SVG + Canvas PNG
    - 타이머 Date.now 기준, next() 중복 가드, speechSynthesis 안정화
    - 2단 6단계 복습(토익 700 단어컷 기준): 단기 4칸 필수 → 완료 단어, 장기 2칸 선택 → 완전 정복
    - v3: 하단 3탭(Day 학습 · 복습 · 도감 N/25), 25일 5티어 진화 수집 도감(고유 SVG 보석 25종),
      다크 트로피 카드 수료증(시험 100점 화면 + 도감 상세 모달)과 1200×1500 Canvas PNG 저장
      - 점수 배지·이름·등급명·날짜는 선명한 HTML/Canvas 텍스트 레이어, 보석은 글자 없는 순수 벡터 SVG
-     - v500(점수)·v500_review(복습) 그대로 호환, 수료 이름·날짜는 별도 키 v500_cert에만 기록
+     - 진행도는 새 시즌 키 v500_s2_scores(점수)·v500_s2_cert(수료 이름·날짜)·v500_s2_review(복습)에만 기록
    ===================================================================== */
 
 /* ---------- 데이터 (v1 원문 그대로) ---------- */
@@ -536,17 +545,20 @@ document.addEventListener('click',e=>{
   if(b){ e.preventDefault(); say(b.dataset.say||'',b); }
 });
 
-/* ---------- 저장: 기존 v500 점수 유지 + v500_review 분리 ---------- */
+/* ---------- 저장: 새 출발(시즌 2) 진행도 키 v500_s2_* ----------
+   기존 학생 기록(v500 점수 · v500_cert · v500_review · v500n 이름 · v500c 수료증)은
+   지우거나 옮기지 않고 그대로 보존한다. 새 시즌(Day 1부터 다시 시작)은 이 키들에만 기록한다. */
+const S2_KEY='v500_s2_scores', CERT2_KEY='v500_s2_cert', RV2_KEY='v500_s2_review';
 let S={};
 try{
-  const raw=localStorage.getItem('v500');
+  const raw=localStorage.getItem(S2_KEY);
   const o=raw?JSON.parse(raw):{};
   if(o&&typeof o==='object'&&!Array.isArray(o)) S=o;
 }catch(e){ S={}; }
-const saveS=()=>{ try{ localStorage.setItem('v500',JSON.stringify(S)); }catch(e){} };
+const saveS=()=>{ try{ localStorage.setItem(S2_KEY,JSON.stringify(S)); }catch(e){} };
 
-/* 수료 이름·날짜 기록 (v500 점수는 원본 그대로 유지, 별도 키 v500_cert) */
-const CERT_KEY='v500_cert';
+/* 수료 이름·날짜 기록 (새 시즌 수료증 — v500_s2_cert) */
+const CERT_KEY=CERT2_KEY;
 let CERT={};
 try{
   const raw=localStorage.getItem(CERT_KEY);
@@ -555,54 +567,24 @@ try{
 }catch(e){ CERT={}; }
 const saveCert=()=>{ try{ localStorage.setItem(CERT_KEY,JSON.stringify(CERT)); }catch(e){} };
 
-/* ---------- 구버전(vaca-500 v1/v2) 학생 기록 호환 — v500n·v500c는 읽기 전용, 절대 수정하지 않음 ---------- */
-const LEGACY_NAME_KEY='v500n', LEGACY_CERT_KEY='v500c';
+/* 학생 이름 v500n은 기존처럼 이름 입력칸 기본값으로 이어 쓰지만, 새 시즌 잠금 판정에는 쓰지 않음 */
+const LEGACY_NAME_KEY='v500n';
 let LEGACY_NAME='';
 try{ LEGACY_NAME=String(localStorage.getItem(LEGACY_NAME_KEY)||'').trim().slice(0,20); }catch(e){ LEGACY_NAME=''; }
-let LEGACY_CERT={};
-try{
-  const raw=localStorage.getItem(LEGACY_CERT_KEY);
-  const o=raw?JSON.parse(raw):null;
-  if(o&&typeof o==='object'&&!Array.isArray(o)) LEGACY_CERT=o;
-}catch(e){ LEGACY_CERT={}; }
-/* v500_cert[d]가 비어 있으면 v500c[d]의 {nm, dt}를 이관·병합 (기존 v500_cert 값은 덮어쓰지 않음) */
-function migrateLegacyCerts(){
-  let changed=false;
-  for(let d=1;d<=25;d++){
-    const old=LEGACY_CERT[d]&&typeof LEGACY_CERT[d]==='object'?LEGACY_CERT[d]:null;
-    let cur=CERT[d]&&typeof CERT[d]==='object'?CERT[d]:null;
-    if(old){
-      const nmOld=String(old.nm==null?'':old.nm).slice(0,20);
-      const dtOld=String(old.dt==null?'':old.dt);
-      if(!cur){
-        if(nmOld||dtOld){ CERT[d]={n:nmOld||LEGACY_NAME,d:dtOld}; changed=true; }
-      } else {
-        if(!cur.n&&(nmOld||LEGACY_NAME)){ cur.n=nmOld||LEGACY_NAME; changed=true; }
-        if(!cur.d&&dtOld){ cur.d=dtOld; changed=true; }
-      }
-    } else if(S[d]===100&&LEGACY_NAME&&!CERT[d]){
-      /* v500c가 없어도 100점 기록이 있고 v500n 이름이 있으면 이름만 살림 (취득 날짜는 지어내지 않음) */
-      CERT[d]={n:LEGACY_NAME,d:''}; changed=true;
-    }
-  }
-  if(changed) saveCert();
-}
-migrateLegacyCerts();
 function todayStr(){ const t=new Date(), p=n=>String(n).padStart(2,'0'); return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate()); }
 function dateDisp(iso){ if(!iso) return ''; const s=String(iso).trim(); const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m?(m[1]+'. '+(+m[2])+'. '+(+m[3])+'.'):s; }
 function certRec(d){
   const r=CERT[d]&&typeof CERT[d]==='object'?CERT[d]:{};
   let n=String(r.n||''), dt=String(r.d||'');
-  const old=LEGACY_CERT[d]&&typeof LEGACY_CERT[d]==='object'?LEGACY_CERT[d]:null;
-  if(!n&&old&&old.nm) n=String(old.nm).slice(0,20);
-  if(!dt&&old&&old.dt) dt=String(old.dt);
   if(!n&&S[d]===100) n=LEGACY_NAME;
   return {n:n, dt:dt};
 }
 function setCertRec(d,nm){ CERT[d]={n:String(nm==null?'':nm).slice(0,20), d:todayStr()}; saveCert(); }
 function countGot(){ let n=0; for(let d=1;d<=25;d++){ if(S[d]===100) n++; } return n; }
+/* ---------- 순차 잠금(시즌 2): Day 1은 누구나 열림 · Day N(2~25)은 Day N-1을 100점 통과해야 열림 ---------- */
+function dayOpen(d){ return d<=1 || S[d-1]===100; }
 
-const RV_KEY='v500_review';
+const RV_KEY=RV2_KEY;   /* 새 시즌 복습 기록 — 기존 v500_review는 보존 */
 const MASTER=7;            /* 6단계까지 통과 → 완전 정복 */
 const LOCK_LIMIT=10;       /* 열린 단기 복습 10개 → 새 Day 잠금 */
 const STAGES=[null,
@@ -851,9 +833,15 @@ function renderHome(){
       '<p>'+(ready>=LOCK_LIMIT?('지금 바로 풀 수 있는 <b>단기 복습</b>이 <b>'+ready+'개</b> 열렸어요.'):('남은 <b>단기 복습</b>이 <b>'+ready+'개</b> 있어요.'))+' <b>0개</b>가 될 때까지 새 Day 시험은 잠겨요.</p>'+
       '<button type="button" class="lkbtn" id="rvFirst">'+IC.repeat+' 복습 먼저 하기 ('+ready+')</button></div>';
   }
+  h+='<p class="chainbar" id="chainBar">'+IC.lock+'<span>Day 1부터 차근차근 · 통과할 때마다 다음 Day가 열려요!</span></p>';
   h+='<h3 class="sec-t">Day 1~25</h3><div class="g">';
   for(let d=1;d<=25;d++){
     const on=!!D[d], v=S[d];
+    if(on && !dayOpen(d)){
+      const pv=d-1;
+      h+='<button type="button" class="d seq" data-day="'+d+'" data-seq="1" aria-label="Day '+d+' 잠김 · Day '+pv+'을 완료하면 열려요"><span class="dlock">'+IC.lock+'</span>Day '+d+'<small>잠김</small></button>';
+      continue;
+    }
     const lb=on?(v===100?'수료':v!=null?v+'점':'도전'):'준비 중';
     const dis=(!on||locked)?' disabled':'';
     h+='<button type="button" class="d'+(v===100?' ok':'')+(on?'':' off')+(locked&&on?' lk':'')+'" data-day="'+d+'"'+dis+' aria-label="Day '+d+' '+(on?(v!=null?v+'점':'도전 가능'):'준비 중')+'">Day '+d+'<small>'+lb+'</small></button>';
@@ -865,13 +853,21 @@ function renderHome(){
   const g=$('#rvGo'); if(g) g.onclick=()=>startReview();
   const rf=$('#rvFirst'); if(rf) rf.onclick=()=>startReview();
   app.querySelectorAll('.d[data-day]').forEach(b=>{
-    b.onclick=()=>{ if(b.disabled) return; const d=+b.dataset.day; if(!D[d]) return; intro(d); };
+    b.onclick=()=>{
+      const d=+b.dataset.day;
+      /* 순차 잠금 카드: 시험으로 넘어가지 않고 안내만 */
+      if(b.dataset.seq){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); return; }
+      if(b.disabled) return;
+      if(!D[d]) return;
+      intro(d);
+    };
   });
 }
 
 /* ---------- Day 시험 안내 ---------- */
 function intro(d){
   if(!D[d]) return;
+  if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); renderHome(); return; }
   const st=reviewStats(Date.now());
   if(checkLock(st)){ renderLockNotice(); return; }
   view='intro'; EX=null; RS=null; clearTimer();
@@ -967,6 +963,7 @@ function renderReviewTab(){
 
 /* ---------- Day 시험 진행 ---------- */
 function runExam(d,nm){
+  if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); renderHome(); return; }
   try{ localStorage.setItem('v500n',nm); }catch(e){} LEGACY_NAME=nm;
   clearTimer(); RS=null;
   const q=buildExam(d);
@@ -1350,7 +1347,7 @@ function dexCard(d,sfx){
       '<span class="dc-top"><i>DAY '+d+'</i></span>'+
       '<span class="dc-q">'+IC.qmark+'</span>'+
       '<span class="dc-locktxt">잠겨 있어요</span>'+
-      '<span class="dc-lockhint">100점 수료하면 열려요</span>'+
+      '<span class="dc-lockhint">'+(dayOpen(d)?'100점 수료하면 열려요':('Day '+(d-1)+' 완료하면 열려요'))+'</span>'+
     '</button>';
   }
   const r=certRec(d), dt=dateDisp(r.dt);
@@ -1390,6 +1387,7 @@ function renderDexTab(){
     b.onclick=()=>{
       const d=+b.dataset.day;
       if(S[d]===100){ openCertModal(d); }
+      else if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); }
       else { toast('Day '+d+'는 100점 수료하면 열려요.'); }
     };
   });
