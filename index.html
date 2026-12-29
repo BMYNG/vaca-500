@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .d small{font-weight:500;color:var(--sub);font-size:11px}.d.off{opacity:.45;cursor:default}.d.ok{border-color:var(--ok)}.d.ok small{color:var(--ok)}
 .d.lk{opacity:.5;cursor:default}
 /* 순차 잠금: 안내 한 줄 + 잠긴 Day 카드(자물쇠) */
-.chainbar{display:flex;align-items:center;gap:7px;margin:0 0 4px;padding:9px 12px;border-radius:13px;background:var(--acl);color:var(--ac);font-size:13.5px;font-weight:700;line-height:1.4;word-break:keep-all;text-wrap:balance}
+.chainbar{display:flex;align-items:center;gap:7px;margin:0 0 4px;padding:9px 12px;border-radius:13px;background:var(--acl);color:var(--ac);font-size:13.5px;font-weight:700;line-height:1.4;word-break:keep-all;white-space:nowrap}
 .chainbar .svg{width:17px;height:17px}
 .d{justify-content:center}
 .d.seq{opacity:.62;background:var(--bg);border-style:dashed;cursor:pointer}
@@ -833,7 +833,7 @@ function renderHome(){
       '<p>'+(ready>=LOCK_LIMIT?('지금 바로 풀 수 있는 <b>단기 복습</b>이 <b>'+ready+'개</b> 열렸어요.'):('남은 <b>단기 복습</b>이 <b>'+ready+'개</b> 있어요.'))+' <b>0개</b>가 될 때까지 새 Day 시험은 잠겨요.</p>'+
       '<button type="button" class="lkbtn" id="rvFirst">'+IC.repeat+' 복습 먼저 하기 ('+ready+')</button></div>';
   }
-  h+='<p class="chainbar" id="chainBar">'+IC.lock+'<span>Day 1부터 차근차근 · 통과할 때마다 다음 Day가 열려요!</span></p>';
+  h+='<p class="chainbar" id="chainBar">'+IC.lock+'<span>통과할 때마다 다음 Day가 열려요!</span></p>';
   h+='<h3 class="sec-t">Day 1~25</h3><div class="g">';
   for(let d=1;d<=25;d++){
     const on=!!D[d], v=S[d];
