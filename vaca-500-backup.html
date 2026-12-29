@@ -289,7 +289,7 @@ body.dex-on #toast{background:#f5d788;color:#1d1403;font-weight:800}
 .tc.t5{background:linear-gradient(150deg,#fff7d6 0%,#ffd166 22%,#f59e0b 46%,#e879f9 72%,#67e8f9 100%);box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 48px rgba(255,209,102,.3)}
 .tc-in{position:relative;border-radius:23px;padding:18px 14px 20px;text-align:center;overflow:hidden;background:radial-gradient(120% 52% at 50% 0%,var(--g30),transparent 62%),radial-gradient(90% 40% at 50% 100%,rgba(124,58,237,.14),transparent 70%),linear-gradient(170deg,#131d34 0%,#0a1122 52%,#060a14 100%)}
 .tc-sheen{position:absolute;inset:-40% -25%;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(103,232,249,.10) 42%,rgba(192,132,252,.15) 50%,rgba(244,114,182,.10) 58%,transparent 70%)}
-.tc-in>*:not(.tc-sheen){position:relative;z-index:1}
+.tc-in>*:not(.tc-sheen):not(.tc-ribbon):not(.tc-sp){position:relative;z-index:1}
 .tc-brandtop{font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--gl);white-space:nowrap}
 .tc-brandtop i{font-style:normal;opacity:.45;margin:0 3px}
 .tc-tier{margin-top:4px;font-size:10px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.58)}
@@ -315,6 +315,55 @@ body.dex-on #toast{background:#f5d788;color:#1d1403;font-weight:800}
 .tc-div{height:1px;margin:12px auto 10px;max-width:170px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent)}
 .tc-brand{font-size:16px;font-weight:800;color:#f3f6ff;letter-spacing:.02em;line-height:1.3}
 .tc-sub{font-size:10.5px;color:#7e8fb1;font-weight:600;margin-top:3px;letter-spacing:.04em}
+/* ---------- 수료증 3단계 띠 (기본 1단계 · 골드 4단계 · 다이아 6단계) ---------- */
+.tc.tier-base{background:linear-gradient(150deg,#e2e8f0 0%,#94a3b8 30%,#64748b 60%,#cbd5e1 100%);box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 26px rgba(148,163,184,.22)}
+.tc.tier-gold{background:linear-gradient(150deg,#fff7c2 0%,#f59e0b 26%,#d97706 48%,#fef08a 70%,#b45309 100%);box-shadow:0 0 0 2px rgba(253,230,138,.55),0 18px 50px rgba(0,0,0,.7),0 0 36px rgba(245,158,11,.42)}
+.tc.tier-gold .tc-in{background:radial-gradient(120% 52% at 50% 0%,rgba(245,158,11,.30),transparent 62%),radial-gradient(90% 40% at 50% 100%,rgba(217,119,6,.12),transparent 70%),linear-gradient(170deg,#261e11 0%,#141a2b 52%,#090e1a 100%)}
+.tc.tier-diamond{background:conic-gradient(from 30deg,#ffffff,#67e8f9,#c4b5fd,#e0f2fe,#f0abfc,#38bdf8,#ffffff);box-shadow:0 0 0 2px rgba(224,242,254,.75),0 18px 50px rgba(0,0,0,.72),0 0 38px rgba(103,232,249,.5),0 0 72px rgba(192,132,252,.22)}
+.tc.tier-diamond .tc-in{background:radial-gradient(120% 52% at 50% 0%,rgba(103,232,249,.30),transparent 62%),radial-gradient(90% 40% at 50% 100%,rgba(167,139,250,.18),transparent 70%),linear-gradient(170deg,#12243c 0%,#141b36 50%,#080e1c 100%)}
+.tc.tier-diamond .tc-sheen{background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.10) 42%,rgba(165,243,252,.16) 50%,rgba(196,181,253,.12) 58%,transparent 70%)}
+.tc.tier-base .tc-brandtop{color:#e2e8f0}
+.tc.tier-base .tc-tier{color:rgba(226,232,240,.72)}
+.tc.tier-gold .tc-brandtop{color:#fde68a}
+.tc.tier-diamond .tc-brandtop{color:#cffafe}
+.tc.tier-gold .tc-tier{color:#fcd34d}
+.tc.tier-diamond .tc-tier{color:#a5f3fc}
+.tc.tier-gold .tc-name{text-shadow:0 0 18px rgba(253,230,138,.75),0 2px 0 rgba(0,0,0,.4)}
+.tc.tier-diamond .tc-name{text-shadow:0 0 18px rgba(165,243,252,.8),0 2px 0 rgba(0,0,0,.4)}
+.tc.tier-gold .tc-orn b{background:#fde68a;box-shadow:0 0 8px #f59e0b}
+.tc.tier-diamond .tc-orn b{background:#e0f2fe;box-shadow:0 0 8px #67e8f9}
+.tc-in>.tc-ribbon{position:absolute;top:20px;right:-15.5px;width:84px;height:13px;line-height:13px;text-align:center;font-size:8px;font-weight:900;letter-spacing:.02em;transform:rotate(45deg);z-index:2;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.tc-ribbon.ribbon-gold{color:#451a03;background:linear-gradient(90deg,#d97706,#fef08a,#f59e0b,#fde68a,#b45309)}
+.tc-ribbon.ribbon-diamond{color:#083344;background:linear-gradient(90deg,#38bdf8,#f0f9ff,#c4b5fd,#67e8f9,#ffffff);box-shadow:0 3px 12px rgba(103,232,249,.45)}
+.tc-sp{position:absolute;display:block;width:11px;height:11px;background:currentColor;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 6px currentColor);pointer-events:none;z-index:2}
+.tc.tier-gold .tc-sp{color:#fde68a}
+.tc.tier-diamond .tc-sp{color:#ffffff}
+.tc-sp.s1{top:17%;left:4%}
+.tc-sp.s2{top:30%;right:4%;width:9px;height:9px}
+.tc-sp.s3{bottom:19%;left:5%;width:13px;height:13px}
+.tc-sp.s4{bottom:15%;right:5%;width:10px;height:10px}
+.tc-sp.s5{top:38%;right:5%;width:7px;height:7px}
+.tc-pill.pt-base{background:#334155;color:#f1f5f9;border:1px solid rgba(255,255,255,.24)}
+.tc-pill.pt-gold{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;box-shadow:0 2px 10px rgba(245,158,11,.45)}
+.tc-pill.pt-dia{background:linear-gradient(90deg,#67e8f9,#f0f9ff,#c4b5fd);color:#0f172a;box-shadow:0 2px 12px rgba(103,232,249,.45)}
+.tc.tier-base .tc-bar i{background:linear-gradient(90deg,#64748b,#cbd5e1);box-shadow:0 0 8px rgba(148,163,184,.6)}
+.tc.tier-gold .tc-bar i{background:linear-gradient(90deg,#d97706,#fde047);box-shadow:0 0 8px rgba(245,158,11,.75)}
+.tc.tier-diamond .tc-bar i{background:linear-gradient(90deg,#38bdf8,#ffffff,#c4b5fd);box-shadow:0 0 8px rgba(103,232,249,.8)}
+.tc.tier-gold .tc-prog span{color:#fde68a}
+.tc.tier-diamond .tc-prog span{color:#cffafe}
+.tc-tnote{font-size:11.5px;font-weight:700;color:#a9b8d8;margin-top:5px;line-height:1.4;word-break:keep-all}
+.tc.tier-gold .tc-tnote{color:#fde68a}
+.tc.tier-diamond .tc-tnote{color:#cffafe}
+/* 도감 카드 3단계 띠 */
+.dcard.got.tier-gold{border-color:#fbbf24;box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 18px rgba(245,158,11,.42),inset 0 0 0 1.5px rgba(253,230,138,.5);background:radial-gradient(120% 55% at 50% 0%,rgba(245,158,11,.26),transparent 62%),linear-gradient(165deg,#26200f 0%,#121828 48%,#070b16 100%)}
+.dcard.got.tier-diamond{border-color:#a5f3fc;box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 20px rgba(103,232,249,.48),0 0 36px rgba(192,132,252,.22),inset 0 0 0 1.5px rgba(224,242,254,.6);background:radial-gradient(120% 55% at 50% 0%,rgba(103,232,249,.28),transparent 62%),linear-gradient(165deg,#12243c 0%,#141b36 48%,#080e1c 100%)}
+.dcard.got.tier-base{border-color:rgba(203,213,225,.5);box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 12px rgba(148,163,184,.2),inset 0 0 0 1px rgba(226,232,240,.18)}
+.dc-tier{display:inline-block;font-style:normal;font-weight:900;font-size:clamp(8px,2.3vw,9.5px);line-height:1.45;padding:0 5px;border-radius:999px;white-space:nowrap}
+.dc-tier.tb-base{background:rgba(203,213,225,.16);color:#cbd5e1;border:1px solid rgba(203,213,225,.4)}
+.dc-tier.tb-gold{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03}
+.dc-tier.tb-dia{background:linear-gradient(90deg,#67e8f9,#f0f9ff,#c4b5fd);color:#0f172a}
+.vheroline .vgold{color:#fcd34d;font-weight:800}
+.vheroline .vdia{color:#a5f3fc;font-weight:800}
 /* 수료증 화면 (다크) */
 body.trophy-on{background:#05080f}
 body.trophy-on #ft{color:#46556f}
@@ -360,6 +409,7 @@ body.trophy-on #app{padding-bottom:26px}
      다크 트로피 카드 수료증(시험 100점 화면 + 도감 상세 모달)과 1200×1500 Canvas PNG 저장
      - 점수 배지·이름·등급명·날짜는 선명한 HTML/Canvas 텍스트 레이어, 보석은 글자 없는 순수 벡터 SVG
      - 진행도는 새 시즌 키 v500_s2_scores(점수)·v500_s2_cert(수료 이름·날짜)·v500_s2_review(복습)에만 기록
+   - 수료증 3단계 띠(v500_s2_tier): 기본 1단계(오답 후 재도전 100점) · 골드 4단계(첫 만점 또는 단기 4단계 완주) · 다이아 6단계(장기 3일·7일까지 완전 정복)
    ===================================================================== */
 
 /* ---------- 데이터 (v1 원문 그대로) ---------- */
@@ -617,6 +667,65 @@ function loadReview(){
 }
 let RV=loadReview();
 function saveReview(){ try{ localStorage.setItem(RV_KEY,JSON.stringify(RV)); }catch(e){} }
+
+/* ---------- 수료증 3단계 띠 (기본 1단계 · 골드 4단계 · 다이아 6단계) ----------
+   기본(base): Day 시험 오답 후 재도전 100점 → 단기 복습(1~4단계) 남음
+   골드(gold): ① 첫 시험 40/40 만점 → 즉시 골드 + 20단어 모두 3일 칸(5단계)
+              ② 오답 단어 전부가 단기 4단계를 통과해 3일 칸(5단계 이상) 도달 → 자동 승급
+   다이아(diamond): 복습 대상 단어 전부가 3일(5) → 7일(6) → 완전 정복(7)까지 통과 → 자동 승급
+   승급만 가능(기본→골드→다이아) · 새 키 v500_s2_tier (기존 v500* 키는 그대로 보존) */
+const TIER_KEY='v500_s2_tier';
+const TIER_INFO={
+  base:{rank:1,step:1,badge:'기본',chip:'1단계 · 기본',bar:'1 / 3',note:'단기 4단계 완주 시 골드 띠!',ribbon:''},
+  gold:{rank:2,step:2,badge:'골드 띠',chip:'4단계 · 골드 띠',bar:'2 / 3',note:'3일·7일 복습 완료 시 다이아 띠!',ribbon:'GOLD · 4단계'},
+  diamond:{rank:3,step:3,badge:'다이아 띠',chip:'6단계 · 다이아 띠',bar:'3 / 3',note:'장기 복습 6단계 완전 정복!',ribbon:'◆ DIAMOND 6'}
+};
+let TIERT={};
+try{
+  const raw=localStorage.getItem(TIER_KEY);
+  const o=raw?JSON.parse(raw):null;
+  if(o&&typeof o==='object'&&!Array.isArray(o)){
+    for(const k in o){ const d=k|0; if(d>=1&&d<=25&&(o[k]==='gold'||o[k]==='diamond')) TIERT[d]=o[k]; }
+  }
+}catch(e){ TIERT={}; }
+const saveTier=()=>{ try{ localStorage.setItem(TIER_KEY,JSON.stringify(TIERT)); }catch(e){} };
+function tierRank(t){ return t==='diamond'?3:t==='gold'?2:1; }
+function certTier(d){ if(S[d]!==100) return null; return TIERT[d]==='diamond'?'diamond':(TIERT[d]==='gold'?'gold':'base'); }
+function dayReviewWords(d){ const out=[]; for(const k in RV.w){ const r=RV.w[k]; if(r&&r.day===d) out.push(r); } return out; }
+/* 그 Day 20개 단어 전체를 장기 3일 칸(5단계)으로 바로 이동 — 한 번에 만점(경로 A) */
+function moveDayToLong(day,now){
+  const W=D[day]&&D[day].w; if(!W) return 0;
+  W.forEach((w,wi)=>{
+    const key=wordKey(day,w[0]), prev=RV.w[key];
+    RV.w[key]={day:day,idx:wi,w:w[0],stage:5,due:now+STAGES[5].waitMs,added:(prev&&prev.added)||now,last:now,ok:(prev&&prev.ok)||0,no:(prev&&prev.no)||0};
+  });
+  return W.length;
+}
+function tierEventMsgs(events){
+  return events.map(ev=>ev.to==='diamond'?('💎 Day '+ev.d+' 수료증이 다이아 띠로 진화했어요!'):('🎉 Day '+ev.d+' 수료증이 골드 띠로 진화했어요!'));
+}
+function notifyTierEvents(events){
+  tierEventMsgs(events).forEach((m,i)=>setTimeout(()=>toast(m), i*2500));
+}
+/* 현재 복습 상태로 수료증 띠 승급 조건 판정·저장 (승급만 가능 · 기본은 저장하지 않음) */
+function evalTiers(notify){
+  const events=[];
+  for(let d=1;d<=25;d++){
+    if(S[d]!==100) continue;
+    const ws=dayReviewWords(d);
+    if(!ws.length) continue;
+    let cand=null;
+    if(ws.every(r=>r.stage===MASTER)) cand='diamond';
+    else if(ws.every(r=>r.stage>=5)) cand='gold';
+    if(cand && tierRank(cand)>tierRank(TIERT[d])){
+      events.push({d:d,from:TIERT[d]||'base',to:cand});
+      TIERT[d]=cand;
+    }
+  }
+  if(events.length) saveTier();
+  if(notify!==false && events.length) notifyTierEvents(events);
+  return events;
+}
 const wordKey=(day,en)=>day+':'+en;
 function recWord(r){
   const dd=D[r.day]; if(!dd||!dd.w) return null;
@@ -1046,6 +1155,8 @@ function finishExam(){
   q.forEach((z,j)=>{ if(timed[j]||pick[j]==null||z.o[pick[j]]!==z.a) wrIdx.push(j); });
   const correct=q.length-wrIdx.length;
   const sc=Math.floor(correct/q.length*100);
+  const prevScore=S[E.d];
+  const firstTry=(prevScore===undefined||prevScore===null)&&dayReviewWords(E.d).length===0;
   S[E.d]=Math.max(S[E.d]||0,sc); saveS();
 
   /* 틀린 단어·시간 초과 단어 → 복습 1단계(즉시) 자동 등록 */
@@ -1054,6 +1165,13 @@ function finishExam(){
   wrIdx.forEach(j=>{ const z=q[j]; addToReview(E.d,z.wi,now); keys[wordKey(E.d,D[E.d].w[z.wi][0])]=1; });
   const uniq=Object.keys(keys).length;
   if(uniq) saveReview();
+
+  /* 경로 A: 첫 시험에서 오답 0개(40/40) → 골드 띠 + 20단어 모두 장기 3일 칸(5단계)으로 바로 이동 (단기 1~4 생략) */
+  if(!wrIdx.length && firstTry){
+    moveDayToLong(E.d,now);
+    saveReview();
+  }
+  evalTiers(true);
 
   if(!wrIdx.length){ renderCert(E.d,E.nm); return; }
 
@@ -1095,18 +1213,23 @@ function trophyCard(d,rec,sfx){
   const t=tierOf(d), T=TIERS[t], dd=DAYS[d], r=rec||{};
   const nm=r.n?('<div class="tc-who"'+(sfx==='cert'?' id="certName"':'')+'>'+esc(r.n)+'</div>'):'';
   const dt=dateDisp(r.dt);
-  return '<section class="tc t'+t+'"'+(sfx==='cert'?' id="certBox"':'')+' data-day="'+d+'" style="'+tierVars(d)+'" aria-label="DAY '+d+' '+esc(dd.g)+' 트로피 카드">'+
+  const ct=certTier(d)||'base', ti=TIER_INFO[ct];
+  const sparks=(ct==='gold'||ct==='diamond')?('<i class="tc-sp s1"></i><i class="tc-sp s2"></i><i class="tc-sp s3"></i><i class="tc-sp s4"></i>'+(ct==='diamond'?'<i class="tc-sp s5"></i>':'')):'';
+  return '<section class="tc t'+t+' tier-'+ct+'"'+(sfx==='cert'?' id="certBox"':'')+' data-day="'+d+'" data-tier="'+ct+'" style="'+tierVars(d)+'" aria-label="DAY '+d+' '+esc(dd.g)+' 트로피 카드 ('+esc(ti.badge)+')">'+
     '<div class="tc-in">'+
-      (t>=4?'<div class="tc-sheen"></div>':'')+
+      (ct==='diamond'||t>=4?'<div class="tc-sheen"></div>':'')+
+      (ti.ribbon?('<div class="tc-ribbon ribbon-'+ct+'">'+ti.ribbon+'</div>'):'')+
+      sparks+
       '<div class="tc-brandtop">법모영 <i>|</i> TRUE GROWTH LAB</div>'+
       '<div class="tc-tier">TIER '+t+' · '+esc(T.name)+'</div>'+
       '<div class="tc-orn"><i></i><b></b><i></i></div>'+
       '<div class="tc-gem">'+gemSvg(d,sfx)+'</div>'+
-      '<div class="tc-pills"><span class="tc-pill pday">DAY '+d+' 완료</span><span class="tc-pill pscore">100점</span></div>'+
+      '<div class="tc-pills"><span class="tc-pill pday">DAY '+d+' 완료</span><span class="tc-pill pt-'+(ct==='diamond'?'dia':ct)+'">'+esc(ti.chip)+'</span></div>'+
       '<h2 class="tc-name">'+esc(dd.g)+'</h2>'+
       '<div class="tc-stars" aria-label="별 '+T.stars+'개">'+starRow(T.stars)+'</div>'+
       nm+
-      '<div class="tc-prog"><div class="tc-bar"><i style="width:'+(d/25*100)+'%"></i></div><span>'+d+'/25 수집</span></div>'+
+      '<div class="tc-prog"><div class="tc-bar"><i style="width:'+(ti.step/3*100)+'%"></i></div><span>'+ti.bar+'</span></div>'+
+      '<div class="tc-tnote">'+esc(ti.note)+'</div>'+
       (dt?'<div class="tc-date">'+esc(dt)+'</div>':'')+
       '<div class="tc-div"></div>'+
       '<div class="tc-brand">법모영 영어교습소</div>'+
@@ -1193,8 +1316,20 @@ function svgToImage(svg){
     }catch(e){ rej(e); }
   });
 }
+function drawSparkle(c,cx,cy,R,fill,glow){
+  c.save(); c.shadowColor=glow||fill; c.shadowBlur=10; c.fillStyle=fill;
+  c.beginPath();
+  for(let i=0;i<8;i++){
+    const ang=Math.PI/4*i-Math.PI/2, rad=(i%2===0)?R:R*0.28;
+    const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
+    if(i===0) c.moveTo(x,y); else c.lineTo(x,y);
+  }
+  c.closePath(); c.fill(); c.restore();
+}
 async function buildCertPng(d, rec){
   const W=600,H=750,S=2,t=tierOf(d),T=TIERS[t],g=DAYS[d].glow,grade=DAYS[d].g;
+  const ct=certTier(d)||'base', ti=TIER_INFO[ct];
+  const frameGold=ct==='gold', frameDia=ct==='diamond';
   const nm=String((rec&&rec.n)||''), dt=dateDisp(rec&&rec.dt);
   const cv=document.createElement('canvas'); cv.width=W*S; cv.height=H*S;
   const c=cv.getContext('2d'); if(!c) throw new Error('canvas unavailable');
@@ -1203,10 +1338,18 @@ async function buildCertPng(d, rec){
   /* 1. 배경 */
   let lg=c.createLinearGradient(0,0,0,H); lg.addColorStop(0,'#050810'); lg.addColorStop(.5,'#0a1122'); lg.addColorStop(1,'#060913');
   c.fillStyle=lg; c.fillRect(0,0,W,H);
-  let rg=c.createRadialGradient(300,190,0,300,190,300); rg.addColorStop(0,rgba(g,.36)); rg.addColorStop(.5,rgba(g,.10)); rg.addColorStop(1,rgba(g,0));
-  c.fillStyle=rg; c.fillRect(0,0,W,H);
-  rg=c.createRadialGradient(60,700,0,60,700,260); rg.addColorStop(0,'rgba(124,58,237,.20)'); rg.addColorStop(1,'rgba(124,58,237,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
-  rg=c.createRadialGradient(560,40,0,560,40,220); rg.addColorStop(0,t>=4?'rgba(255,209,102,.14)':'rgba(56,189,248,.10)'); rg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  let rg;
+  if(frameGold){
+    rg=c.createRadialGradient(300,190,0,300,190,320); rg.addColorStop(0,'rgba(245,158,11,.30)'); rg.addColorStop(.55,'rgba(245,158,11,.08)'); rg.addColorStop(1,'rgba(245,158,11,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  } else if(frameDia){
+    rg=c.createRadialGradient(300,190,0,300,190,330); rg.addColorStop(0,'rgba(103,232,249,.28)'); rg.addColorStop(.55,'rgba(103,232,249,.07)'); rg.addColorStop(1,'rgba(103,232,249,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+    rg=c.createRadialGradient(90,680,0,90,680,260); rg.addColorStop(0,'rgba(167,139,250,.22)'); rg.addColorStop(1,'rgba(167,139,250,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  } else {
+    rg=c.createRadialGradient(300,190,0,300,190,300); rg.addColorStop(0,rgba(g,.36)); rg.addColorStop(.5,rgba(g,.10)); rg.addColorStop(1,rgba(g,0));
+    c.fillStyle=rg; c.fillRect(0,0,W,H);
+    rg=c.createRadialGradient(60,700,0,60,700,260); rg.addColorStop(0,'rgba(124,58,237,.20)'); rg.addColorStop(1,'rgba(124,58,237,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+    rg=c.createRadialGradient(560,40,0,560,40,220); rg.addColorStop(0,'rgba(56,189,248,.10)'); rg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  }
   /* 별가루 */
   let seed=d*9301+49297; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
   for(let i=0;i<120;i++){ const x=rnd()*W, y=rnd()*H, r=0.3+rnd()*1.2, a=0.06+rnd()*0.4; c.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')'; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); }
@@ -1214,7 +1357,19 @@ async function buildCertPng(d, rec){
   const card=()=>rr(c,18,18,W-36,H-36,34);
   c.save(); card(); c.clip();
   lg=c.createLinearGradient(0,18,0,H-18); lg.addColorStop(0,'#141e36'); lg.addColorStop(.45,'#0a1224'); lg.addColorStop(1,'#060a14'); c.fillStyle=lg; c.fillRect(0,0,W,H);
-  rg=c.createRadialGradient(300,150,0,300,150,340); rg.addColorStop(0,rgba(g,.32)); rg.addColorStop(.55,rgba(g,.07)); rg.addColorStop(1,rgba(g,0)); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  if(frameGold){
+    rg=c.createRadialGradient(300,150,0,300,150,360); rg.addColorStop(0,'rgba(245,158,11,.26)'); rg.addColorStop(.55,'rgba(245,158,11,.06)'); rg.addColorStop(1,'rgba(245,158,11,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+    rg=c.createRadialGradient(300,690,0,300,690,280); rg.addColorStop(0,'rgba(217,119,6,.14)'); rg.addColorStop(1,'rgba(217,119,6,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  } else if(frameDia){
+    rg=c.createRadialGradient(300,150,0,300,150,360); rg.addColorStop(0,'rgba(103,232,249,.26)'); rg.addColorStop(.55,'rgba(103,232,249,.06)'); rg.addColorStop(1,'rgba(103,232,249,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+    rg=c.createRadialGradient(300,700,0,300,700,300); rg.addColorStop(0,'rgba(167,139,250,.18)'); rg.addColorStop(1,'rgba(167,139,250,0)'); c.fillStyle=rg; c.fillRect(0,0,W,H);
+    /* 다이아 사선 광택(sheen) */
+    c.save(); c.translate(300,375); c.rotate(-0.55);
+    lg=c.createLinearGradient(-340,0,340,0); lg.addColorStop(0,'rgba(255,255,255,0)'); lg.addColorStop(.38,'rgba(255,255,255,.02)'); lg.addColorStop(.48,'rgba(255,255,255,.13)'); lg.addColorStop(.54,'rgba(165,243,252,.07)'); lg.addColorStop(.64,'rgba(255,255,255,.02)'); lg.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=lg; c.fillRect(-360,-560,720,1120); c.restore();
+  } else {
+    rg=c.createRadialGradient(300,150,0,300,150,340); rg.addColorStop(0,rgba(g,.32)); rg.addColorStop(.55,rgba(g,.07)); rg.addColorStop(1,rgba(g,0)); c.fillStyle=rg; c.fillRect(0,0,W,H);
+  }
   if(t>=4){
     c.save(); c.translate(300,375); c.rotate(-0.42);
     lg=c.createLinearGradient(-280,0,280,0);
@@ -1223,40 +1378,77 @@ async function buildCertPng(d, rec){
     c.fillStyle=lg; c.fillRect(-320,-460,640,920); c.restore();
   }
   c.restore();
-  /* 3. 프레임 */
-  c.save(); c.shadowColor=rgba(g,.55); c.shadowBlur=26; card(); c.lineWidth=7; c.strokeStyle=rgba(g,.5); c.stroke(); c.restore();
-  card(); lg=c.createLinearGradient(18,18,W-18,H-18); lg.addColorStop(0,T.light); lg.addColorStop(.35,g); lg.addColorStop(.65,T.mid); lg.addColorStop(1,T.light); c.lineWidth=5; c.strokeStyle=lg; c.stroke();
-  rr(c,32,32,W-64,H-64,24); c.lineWidth=1.5; c.strokeStyle='rgba(255,255,255,.18)'; c.stroke();
+  /* 3. 프레임 (3단계 띠: 기본 실버 / 골드 메탈 / 다이아 프리즘) */
+  c.save();
+  c.shadowColor=frameGold?'rgba(245,158,11,.6)':frameDia?'rgba(103,232,249,.6)':'rgba(148,163,184,.4)';
+  c.shadowBlur=frameGold?28:frameDia?30:22;
+  card(); c.lineWidth=8; c.strokeStyle=frameGold?'rgba(245,158,11,.55)':frameDia?'rgba(103,232,249,.55)':'rgba(148,163,184,.42)'; c.stroke();
+  c.restore();
+  if(frameGold||frameDia){
+    rr(c,15,15,W-30,H-30,37); c.lineWidth=2; c.strokeStyle=frameGold?'rgba(253,230,138,.85)':'rgba(224,242,254,.85)'; c.stroke();
+  }
+  card(); lg=c.createLinearGradient(18,18,W-18,H-18);
+  if(frameGold){ lg.addColorStop(0,'#fff7c2'); lg.addColorStop(.25,'#f59e0b'); lg.addColorStop(.5,'#d97706'); lg.addColorStop(.75,'#fef08a'); lg.addColorStop(1,'#b45309'); }
+  else if(frameDia){ lg.addColorStop(0,'#ffffff'); lg.addColorStop(.18,'#67e8f9'); lg.addColorStop(.36,'#c4b5fd'); lg.addColorStop(.54,'#e0f2fe'); lg.addColorStop(.72,'#f0abfc'); lg.addColorStop(.88,'#38bdf8'); lg.addColorStop(1,'#ffffff'); }
+  else { lg.addColorStop(0,'#e2e8f0'); lg.addColorStop(.3,'#94a3b8'); lg.addColorStop(.62,'#64748b'); lg.addColorStop(1,'#cbd5e1'); }
+  c.lineWidth=(frameGold||frameDia)?6:5; c.strokeStyle=lg; c.stroke();
+  rr(c,32,32,W-64,H-64,24); c.lineWidth=1.5; c.strokeStyle=frameGold?'rgba(255,240,180,.32)':frameDia?'rgba(224,242,254,.34)':'rgba(255,255,255,.18)'; c.stroke();
   /* 코너 장식 */
-  c.strokeStyle=rgba(g,.85); c.lineWidth=2.6; c.lineCap='round';
+  c.strokeStyle=frameGold?'rgba(251,191,36,.95)':frameDia?'rgba(165,243,252,.95)':'rgba(203,213,225,.85)'; c.lineWidth=2.6; c.lineCap='round';
   const corners=[[48,64,48,48,64,48],[W-48,64,W-48,48,W-64,48],[48,H-64,48,H-48,64,H-48],[W-48,H-64,W-48,H-48,W-64,H-48]];
   corners.forEach(k=>{ c.beginPath(); c.moveTo(k[0],k[1]); c.lineTo(k[2],k[3]); c.lineTo(k[4],k[5]); c.stroke(); });
   c.lineCap='butt';
+  /* 3-b. 우측 상단 대각선 리본 (기본 없음 · 골드/다이아만, 브랜드 글자와 겹침 0 보장 위치) */
+  if(frameGold||frameDia){
+    c.save(); card(); c.clip();
+    c.translate(W-18-26.5,18+26.5); c.rotate(Math.PI/4);
+    const rb=c.createLinearGradient(-42,0,42,0);
+    if(frameGold){ rb.addColorStop(0,'#d97706'); rb.addColorStop(.25,'#fef08a'); rb.addColorStop(.5,'#f59e0b'); rb.addColorStop(.75,'#fde68a'); rb.addColorStop(1,'#b45309'); }
+    else { rb.addColorStop(0,'#38bdf8'); rb.addColorStop(.3,'#f0f9ff'); rb.addColorStop(.55,'#c4b5fd'); rb.addColorStop(.8,'#67e8f9'); rb.addColorStop(1,'#ffffff'); }
+    c.fillStyle=rb; c.fillRect(-42,-6.5,84,13);
+    c.fillStyle=frameGold?'#451a03':'#083344'; c.font='900 8px '+CFONT; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(ti.ribbon,0,0.5);
+    c.restore(); c.textAlign='center'; c.textBaseline='alphabetic';
+  }
+  /* 3-c. 반짝이 (골드 4개 · 다이아 5개) */
+  if(frameGold){ [[72,150,8],[526,128,6],[56,420,7],[546,604,8]].forEach(p=>drawSparkle(c,p[0],p[1],p[2],'#fde68a','rgba(245,158,11,.9)')); }
+  else if(frameDia){ [[68,132,8],[528,152,7],[54,330,6],[548,450,9],[66,612,7]].forEach(p=>drawSparkle(c,p[0],p[1],p[2],'#ffffff','rgba(165,243,252,.95)')); }
   /* 4. 상단 브랜드 */
   c.textAlign='center';
-  c.fillStyle=T.light; c.font='800 12px '+CFONT; drawSpaced(c,'법모영 | TRUE GROWTH LAB',300,66,2.6);
-  c.fillStyle='rgba(255,255,255,.6)'; c.font='700 10px '+CFONT; drawSpaced(c,'TIER '+t+' · '+T.name,300,84,1.6);
-  c.strokeStyle=rgba(g,.7); c.lineWidth=1.2;
+  c.fillStyle=frameGold?'#fde68a':frameDia?'#cffafe':T.light; c.font='800 12px '+CFONT; drawSpaced(c,'법모영 | TRUE GROWTH LAB',300,66,2.6);
+  c.fillStyle=frameGold?'rgba(253,230,138,.82)':frameDia?'rgba(165,243,252,.85)':'rgba(255,255,255,.6)'; c.font='700 10px '+CFONT; drawSpaced(c,'TIER '+t+' · '+T.name,300,84,1.6);
+  c.strokeStyle=frameGold?'rgba(251,191,36,.8)':frameDia?'rgba(165,243,252,.8)':rgba(g,.7); c.lineWidth=1.2;
   c.beginPath(); c.moveTo(232,97); c.lineTo(288,97); c.moveTo(312,97); c.lineTo(368,97); c.stroke();
-  c.save(); c.translate(300,97); c.rotate(Math.PI/4); c.fillStyle=g; c.fillRect(-3.2,-3.2,6.4,6.4); c.restore();
+  c.save(); c.translate(300,97); c.rotate(Math.PI/4); c.fillStyle=frameGold?'#fbbf24':frameDia?'#a5f3fc':g; c.fillRect(-3.2,-3.2,6.4,6.4); c.restore();
   /* 5. 보석 (인라인 SVG → 이미지 → Canvas) */
   rg=c.createRadialGradient(300,196,0,300,196,130); rg.addColorStop(0,rgba(g,.48)); rg.addColorStop(.6,rgba(g,.12)); rg.addColorStop(1,rgba(g,0));
   c.fillStyle=rg; c.beginPath(); c.arc(300,196,130,0,Math.PI*2); c.fill();
   const im=await svgToImage(gemSvg(d,'p',240));
   c.drawImage(im,300-104,92,208,208);
-  /* 6. 필 배지 2개 */
+  /* 6. 필 배지 2개: DAY 완료 + 3단계 띠 칩 */
   const yP=326; c.textBaseline='middle';
-  c.font='800 13px '+CFONT;
-  const p1='DAY '+d+' 완료', p2='100점';
-  const w1=c.measureText(p1).width+28, w2=c.measureText(p2).width+26, gap=8, x0=300-(w1+gap+w2)/2;
+  c.font='800 12px '+CFONT;
+  const p1='DAY '+d+' 완료', p2=ti.chip;
+  const w1=c.measureText(p1).width+26, w2=c.measureText(p2).width+26, gap=8, x0=300-(w1+gap+w2)/2;
   pill(c,x0,yP-15,w1,30,15,rgba(g,.16),rgba(g,.65),1.5); c.fillStyle='#fff'; c.fillText(p1,x0+w1/2,yP+1);
-  const pg=c.createLinearGradient(0,yP-15,0,yP+15); pg.addColorStop(0,'#ffe9a8'); pg.addColorStop(1,'#f2b33d');
-  pill(c,x0+w1+gap,yP-15,w2,30,15,pg,'rgba(255,255,255,.65)',1); c.fillStyle='#2b1a00'; c.fillText(p2,x0+w1+gap+w2/2,yP+1);
+  const x2=x0+w1+gap;
+  if(frameGold){
+    const pg=c.createLinearGradient(0,yP-15,0,yP+15); pg.addColorStop(0,'#fde68a'); pg.addColorStop(1,'#f59e0b');
+    pill(c,x2,yP-15,w2,30,15,pg,'rgba(255,255,255,.65)',1); c.fillStyle='#451a03'; c.fillText(p2,x2+w2/2,yP+1);
+  } else if(frameDia){
+    const pg=c.createLinearGradient(x2,0,x2+w2,0); pg.addColorStop(0,'#67e8f9'); pg.addColorStop(.5,'#f0f9ff'); pg.addColorStop(1,'#c4b5fd');
+    pill(c,x2,yP-15,w2,30,15,pg,'rgba(255,255,255,.8)',1); c.fillStyle='#0f172a'; c.fillText(p2,x2+w2/2,yP+1);
+  } else {
+    pill(c,x2,yP-15,w2,30,15,'#334155','rgba(255,255,255,.3)',1); c.fillStyle='#f1f5f9'; c.fillText(p2,x2+w2/2,yP+1);
+  }
   c.textBaseline='alphabetic';
   /* 7. 등급명 */
-  c.save(); c.shadowColor=rgba(g,.8); c.shadowBlur=18;
+  c.save(); c.shadowColor=frameGold?'rgba(245,158,11,.85)':frameDia?'rgba(103,232,249,.85)':rgba(g,.8); c.shadowBlur=18;
   fitFont(c,grade,500,38,900,24);
-  const ng=c.createLinearGradient(0,360,0,400); ng.addColorStop(0,'#ffffff'); ng.addColorStop(.5,T.light); ng.addColorStop(1,T.mid);
+  const ng=c.createLinearGradient(0,360,0,400);
+  if(frameGold){ ng.addColorStop(0,'#fffbe6'); ng.addColorStop(.5,'#fef08a'); ng.addColorStop(1,'#f59e0b'); }
+  else if(frameDia){ ng.addColorStop(0,'#ffffff'); ng.addColorStop(.5,'#cffafe'); ng.addColorStop(1,'#c4b5fd'); }
+  else { ng.addColorStop(0,'#ffffff'); ng.addColorStop(.5,T.light); ng.addColorStop(1,T.mid); }
   c.fillStyle=ng; c.fillText(grade,300,392); c.restore();
   /* 8. 별점 */
   const ns=T.stars, sw=24; const sx=300-(ns-1)*sw/2;
@@ -1265,13 +1457,19 @@ async function buildCertPng(d, rec){
   c.restore();
   /* 9. 학생 이름 */
   if(nm){ c.fillStyle='#ffffff'; fitFont(c,nm,480,25,800,15); c.fillText(nm,300,462); }
-  /* 10. 진행바 N/25 수집 */
+  /* 10. 3단계 진행바 (1/3 · 2/3 · 3/3) + 안내 */
   const bx=150, by=486, bw=300, bh=8;
   rr(c,bx,by,bw,bh,4); c.fillStyle='rgba(255,255,255,.10)'; c.fill();
-  const fw=Math.max(bh, bw*(d/25));
-  c.save(); rr(c,bx,by,fw,bh,4); c.clip(); lg=c.createLinearGradient(bx,0,bx+bw,0); lg.addColorStop(0,T.mid); lg.addColorStop(1,T.light); c.fillStyle=lg; c.fillRect(bx,by,fw,bh); c.restore();
-  c.save(); c.shadowColor=rgba(g,.9); c.shadowBlur=8; c.fillStyle='#fff'; c.beginPath(); c.arc(bx+fw-4,by+bh/2,2.6,0,Math.PI*2); c.fill(); c.restore();
-  c.fillStyle='#a9b8d8'; c.font='700 12px '+CFONT; c.fillText(d+'/25 수집',300,by+26);
+  const fw=Math.max(bh, bw*(ti.step/3));
+  c.save(); rr(c,bx,by,fw,bh,4); c.clip();
+  lg=c.createLinearGradient(bx,0,bx+bw,0);
+  if(frameGold){ lg.addColorStop(0,'#d97706'); lg.addColorStop(1,'#fde047'); }
+  else if(frameDia){ lg.addColorStop(0,'#38bdf8'); lg.addColorStop(.5,'#ffffff'); lg.addColorStop(1,'#c4b5fd'); }
+  else { lg.addColorStop(0,'#64748b'); lg.addColorStop(1,'#cbd5e1'); }
+  c.fillStyle=lg; c.fillRect(bx,by,fw,bh); c.restore();
+  c.save(); c.shadowColor=frameGold?'rgba(245,158,11,.9)':frameDia?'rgba(103,232,249,.9)':'rgba(148,163,184,.9)'; c.shadowBlur=8; c.fillStyle='#fff'; c.beginPath(); c.arc(bx+fw-4,by+bh/2,2.6,0,Math.PI*2); c.fill(); c.restore();
+  c.fillStyle=frameGold?'#fde68a':frameDia?'#cffafe':'#a9b8d8'; c.font='700 11.5px '+CFONT; c.fillText(ti.bar+' · '+ti.note,300,by+27);
+  c.fillStyle='#8ea0c2'; c.font='600 10px '+CFONT; c.fillText('DAY '+d+' / 25 수집',300,by+46);
   /* 11. 날짜 */
   if(dt){ c.fillStyle='#8ea0c2'; c.font='600 13px '+CFONT; c.fillText(dt,300,556); }
   /* 12. 구분선 */
@@ -1351,8 +1549,9 @@ function dexCard(d,sfx){
     '</button>';
   }
   const r=certRec(d), dt=dateDisp(r.dt);
-  return '<button type="button" class="dcard got t'+t+'" data-day="'+d+'" style="'+st+'" aria-label="Day '+d+' '+esc(dd.g)+' 100점 수료 카드 보기">'+
-    '<span class="dc-top"><i>DAY '+d+'</i><em>완료</em></span>'+
+  const ct=certTier(d)||'base', ti=TIER_INFO[ct];
+  return '<button type="button" class="dcard got t'+t+' tier-'+ct+'" data-day="'+d+'" data-tier="'+ct+'" style="'+st+'" aria-label="Day '+d+' '+esc(dd.g)+' '+esc(ti.badge)+' 수료 카드 보기">'+
+    '<span class="dc-top"><i>DAY '+d+'</i><em class="dc-tier tb-'+(ct==='diamond'?'dia':ct)+'">'+esc(ti.badge)+'</em></span>'+
     '<span class="dc-name">'+esc(dd.g)+'</span>'+
     (r.n?'<span class="dc-who">'+esc(r.n)+'</span>':'')+
     '<span class="dc-prog"><span class="dc-bar"><i style="width:'+(d/25*100)+'%"></i></span><b>'+d+'/25 수집</b></span>'+
@@ -1364,14 +1563,16 @@ function dexCard(d,sfx){
 }
 function renderDexTab(){
   view='dex'; EX=null; RS=null; clearTimer();
+  evalTiers(false);
   const got=countGot();
+  let goldN=0, diaN=0; for(let d=1;d<=25;d++){ if(S[d]===100){ const ct=certTier(d); if(ct==='diamond') diaN++; else if(ct==='gold') goldN++; } }
   let next=0; for(let d=1;d<=25;d++){ if(S[d]!==100){ next=d; break; } }
   scrollTop();
   let h='<div class="vault">';
   h+='<div class="vhd"><div class="vhemb">'+IC.crest+'</div><div><h1>수집 도감</h1><p class="vsub">법모영 <i>|</i> TRUE GROWTH LAB</p></div><div class="vcount"><b>'+got+'</b><span>/25</span><em>수집</em></div></div>';
   h+='<div class="vhero"><div class="vsegs">';
   for(let t=1;t<=5;t++){ h+='<div class="vseg">'; for(let i=0;i<5;i++){ const d=(t-1)*5+i+1; h+='<i class="'+(S[d]===100?'on':'')+'" style="--g:'+DAYS[d].glow+'"></i>'; } h+='</div>'; }
-  h+='</div><div class="vheroline"><span>'+got+' / 25 수집</span>'+(next?('<span class="vnext">다음 카드 · DAY '+next+' '+esc(DAYS[next].g)+'</span>'):'<span class="vnext">25장 모두 수집 완료!</span>')+'</div></div>';
+  h+='</div><div class="vheroline"><span>'+got+' / 25 수집 · <b class="vgold">골드 '+goldN+'</b> · <b class="vdia">다이아 '+diaN+'</b></span>'+(next?('<span class="vnext">다음 카드 · DAY '+next+' '+esc(DAYS[next].g)+'</span>'):'<span class="vnext">25장 모두 수집 완료!</span>')+'</div></div>';
   h+='<div class="dgrid">';
   for(let t=1;t<=5;t++){
     const T=TIERS[t]; let cnt=0; for(let d=(t-1)*5+1; d<=t*5; d++) if(S[d]===100) cnt++;
@@ -1472,6 +1673,8 @@ function answerReview(j,timeout,token){
   const now=Date.now();
   const rec=RV.w[z.key];
   if(rec){ if(ok) passReview(rec,now); else failReview(rec,now); saveReview(); }
+  const tEvents=evalTiers(false);
+  if(tEvents.length) notifyTierEvents(tEvents);
   if(ok) R.ok++; else R.no++;
   const btns=Array.prototype.slice.call(app.querySelectorAll('.o'));
   btns.forEach(b=>{
@@ -1491,6 +1694,7 @@ function answerReview(j,timeout,token){
   } else {
     msg=timeout?'시간 초과 · 1단계(바로)로 돌아갔어요':'오답 · 1단계(바로)로 돌아갔어요';
   }
+  if(ok && tEvents){ const ev=tEvents.filter(e=>e.d===z.day)[0]; if(ev) msg+=(ev.to==='diamond'?' · 수료증이 다이아 띠로 진화!':' · 수료증이 골드 띠로 진화!'); }
   const label=ok?'정답':(timeout?'시간 초과':'오답');
   const fb=$('#fb');
   if(fb){
@@ -1538,6 +1742,7 @@ function finishReview(){
 }
 
 /* ---------- 시작 ---------- */
+evalTiers(true);
 renderHome();
 </script>
 </body>
