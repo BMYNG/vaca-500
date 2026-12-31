@@ -121,6 +121,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lb{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:0 0 5px}
 input{font:inherit;width:100%;box-sizing:border-box;padding:14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink)}
 .er{color:var(--no);margin:6px 0;min-height:1em;font-size:14px}
+.nmrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nmrow input[hidden]{display:none}
+.nmrow .nmval{font-size:17px;font-weight:800;color:var(--ink);padding:13px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.nmrow .nmchg{background:none;border:0;color:var(--ac);font-weight:700;font-size:14px;padding:10px 4px;white-space:nowrap}
 /* 수료증 */
 .cert{text-align:center;border:3px solid var(--ac);border-radius:20px;background:var(--card);padding:28px 16px;margin:14px 0}
 .cert h1{font-size:28px;margin:2px 0}
@@ -389,6 +393,111 @@ body.trophy-on #app{padding-bottom:26px}
 .tmodal .mdl{margin-top:2px}
 /* 하단 탭 카운터 */
 .nb .cnt{font-style:normal;font-size:10px;font-weight:800;border-radius:999px;padding:1px 5px;line-height:1.45;background:var(--acl);color:var(--ac);min-width:30px;text-align:center;letter-spacing:0}
+
+/* ============ 시안 A · 다이아 단어 랜덤 뒤집기 카드 (라이트 미니멀 플랫) ============ */
+.flipentry{display:flex;align-items:center;gap:12px;width:100%;margin:-2px 0 12px;padding:13px 12px 13px 14px;border-radius:18px;border:0;background:linear-gradient(120deg,#1f62ee 0%,#3f7bf5 62%,#5b8df7 100%);color:#fff;text-align:left;box-shadow:0 8px 20px rgba(31,98,238,.28);-webkit-tap-highlight-color:transparent}
+.flipentry:active{transform:scale(.99)}
+.flipentry .feic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;line-height:1;flex:none}
+.flipentry .fetx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.flipentry .fetx b{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.flipentry .fetx small{font-size:13px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.35;word-break:keep-all;text-wrap:balance}
+.flipentry .fego{margin-left:auto;font-size:27px;font-weight:700;line-height:1;opacity:.92;padding:0 3px 3px 0;flex:none}
+.flipwrap{display:flex;flex-direction:column;min-height:calc(100vh - 42px);min-height:calc(100dvh - 42px)}
+.fltop{display:flex;align-items:center;justify-content:space-between;min-height:46px;margin-bottom:6px}
+.flback{display:inline-flex;align-items:center;gap:1px;background:none;border:0;color:var(--ac);font-weight:700;font-size:16px;padding:8px 6px 8px 0;-webkit-tap-highlight-color:transparent}
+.flback .svg{width:21px;height:21px}
+.flseg{display:inline-flex;background:var(--ln);border-radius:999px;padding:4px}
+.flseg button{border:0;background:none;font-weight:800;font-size:15px;color:var(--sub);padding:8px 15px;border-radius:999px;line-height:1;-webkit-tap-highlight-color:transparent}
+.flseg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 10px rgba(31,98,238,.25)}
+.flprog{margin-top:4px}
+.flprogTxt{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.flprogTxt span{color:var(--sub);font-weight:700;font-size:18px}
+.flpb{height:9px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:9px}
+.flpb i{display:block;height:100%;border-radius:9px;background:var(--ac);transition:width .25s ease}
+.flcardwrap{flex:1 0 auto;display:flex;padding:16px 0 14px;min-height:436px;perspective:1400px}
+.flcard{flex:1;position:relative;min-width:0;min-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px}
+.flcard:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.flinner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.32,.72,.25,1)}
+.flcard.flipped .flinner{transform:rotateY(180deg)}
+.flface{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--ln);border-radius:28px;box-shadow:0 14px 34px rgba(20,33,61,.10);padding:18px 20px 20px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.flbackface{transform:rotateY(180deg)}
+.flctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fldaychip{display:inline-flex;align-items:center;font-size:15px;font-weight:800;padding:6px 13px;border-radius:999px;background:var(--acl);color:var(--ac);line-height:1.2}
+.fldia{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;font-weight:900;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#67e8f9,#f0f9ff,#c4b5fd);color:#0f172a;line-height:1.2;white-space:nowrap}
+.flfrontbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
+.flword{font-weight:900;letter-spacing:-.025em;line-height:1.08;color:var(--ink);white-space:nowrap}
+.flmeaning{font-weight:900;letter-spacing:-.02em;line-height:1.22;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.flhint{display:inline-flex;align-items:center;gap:7px;color:var(--sub);font-size:15.5px;font-weight:700;white-space:nowrap}
+.flhint .svg{width:19px;height:19px;flex:none}
+.flfrontbody .flhint{margin-top:22px}
+.flface>.flhint{justify-content:center;margin-top:4px}
+.flbackbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:0}
+.flex{font-size:21px;line-height:1.5;font-weight:700;color:var(--ink);word-break:keep-all;margin-top:2px}
+.flex mark{background:var(--acl);color:var(--ac);border-radius:7px;padding:1px 5px;font-weight:900}
+.flexkr{font-size:17px;line-height:1.5;color:var(--sub);font-weight:600;word-break:keep-all}
+.fltip{width:100%;text-align:left;background:var(--acl);border-radius:16px;padding:13px 15px 14px;margin-top:8px}
+.fltiplbl{font-size:14px;font-weight:900;color:var(--ac);letter-spacing:.02em;margin-bottom:3px}
+.fltiptxt{font-size:18px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.fltiptxt b{color:var(--ac)}
+.fltiptxt.en{font-size:16px;font-weight:700;line-height:1.45}
+.fltipen{font-size:13.5px;color:var(--sub);font-weight:600;margin-top:3px;line-height:1.4;word-break:keep-all}
+.flbtns{display:flex;gap:10px}
+.flb2,.flb1{flex:1;height:64px;border-radius:16px;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.flb2{background:var(--card);border:1.5px solid var(--ac);color:var(--ac)}
+.flb1{background:var(--ac);border:0;color:#fff;box-shadow:0 6px 14px rgba(31,98,238,.22)}
+.flb2:active,.flb1:active{transform:scale(.98)}
+.flbtns .svg{width:22px;height:22px}
+.flnote{font-size:13px;color:var(--sub);text-align:center;margin:9px 0 0;font-weight:600;line-height:1.4}
+.flipdone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 4px}
+.fldoneic{width:88px;height:88px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(22,160,107,.08)}
+.fldoneic .svg{width:46px;height:46px}
+.flipdone h2{font-size:31px;font-weight:900;letter-spacing:-.02em;margin:22px 0 0;line-height:1.25}
+.fldonesub{font-size:17px;color:var(--sub);font-weight:600;margin:8px 0 0;line-height:1.5;word-break:keep-all}
+.fldonebtns{width:100%;margin-top:26px}
+.fldonebtns .nx{margin-top:0}
+body.flip-on #ft{display:none}
+/* 좁은 화면·긴 카드: 뒷면이 카드 밖으로 잘리지 않게 단계별 자동 축소 (drawFlip 의 flipFitBack) */
+.flbackface.fltight .flbackbody{gap:8px}
+.flbackface.fltight .flex{margin-top:0}
+.flbackface.fltight .fltip{padding:11px 14px 12px;margin-top:4px}
+.flbackface.flcompact .flex{font-size:18.5px}
+.flbackface.flcompact .flexkr{font-size:15.5px}
+.flbackface.flcompact .fltiptxt{font-size:16.5px}
+.flbackface.flcompact .fltiptxt.en{font-size:15px}
+.flbackface.flcompact .fltipen{font-size:13px}
+.flbackface.flcompact2 .flbackbody{gap:6px}
+.flbackface.flcompact2 .flex{font-size:17px}
+.flbackface.flcompact2 .flexkr{font-size:14px}
+.flbackface.flcompact2 .fltiptxt{font-size:15px}
+.flbackface.flcompact2 .fltiptxt.en{font-size:13.5px}
+.flbackface.flcompact2 .fltipen{font-size:12px}
+.flbackface.flcompact2 .fltip{padding:9px 12px 10px}
+.flbackface.flcompact2 .fltiplbl{font-size:12.5px}
+@media (max-width:340px){
+  .flface{padding:14px 14px 16px;border-radius:24px}
+  .flcard{border-radius:24px}
+  .flbackbody{gap:8px}
+  .flfrontbody .flhint{margin-top:16px}
+  .flex{font-size:18px}
+  .flexkr{font-size:15px}
+  .fltiplbl{font-size:13px}
+  .fltiptxt{font-size:16px}
+  .fltiptxt.en{font-size:13.5px}
+  .fltipen{font-size:12.5px}
+  .fltip{padding:10px 12px 11px;border-radius:14px}
+  .flb2,.flb1{height:56px;font-size:17px}
+  .flbtns .svg{width:20px;height:20px}
+  .flprogTxt{font-size:19px}
+  .flprogTxt span{font-size:16px}
+  .flseg button{font-size:14px;padding:7px 12px}
+  .flipentry{gap:10px;padding:12px 10px 12px 12px}
+  .flipentry .feic{width:40px;height:40px;font-size:20px}
+  .flipentry .fetx b{font-size:16px}
+  .flipentry .fetx small{font-size:12px}
+}
+@media (min-width:341px) and (max-width:374px){
+  .flipentry .fetx small{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -631,6 +740,12 @@ function certRec(d){
   return {n:n, dt:dt};
 }
 function setCertRec(d,nm){ CERT[d]={n:String(nm==null?'':nm).slice(0,20), d:todayStr()}; saveCert(); }
+/* 이름을 바꾸면 이미 받은 수료증 기록(v500_s2_cert)의 이름도 함께 바꾼다 */
+function syncCertNames(nm){
+  let ch=false;
+  for(const k in CERT){ const r=CERT[k]; if(r&&typeof r==='object'&&r.n&&r.n!==nm){ r.n=nm; ch=true; } }
+  if(ch) saveCert();
+}
 function countGot(){ let n=0; for(let d=1;d<=25;d++){ if(S[d]===100) n++; } return n; }
 /* ---------- 순차 잠금(시즌 2): Day 1은 누구나 열림 · Day N(2~25)은 Day N-1을 100점 통과해야 열림 ---------- */
 function dayOpen(d){ return d<=1 || S[d-1]===100; }
@@ -986,6 +1101,12 @@ function renderHome(keepScroll){
   const locked=checkLock(st);
   let h='<div class="hd"><div class="lg">'+IC.book+'</div><div><h1>필수 동사 500</h1><p class="s">하루 20개 · 25일 · 문제당 15초(유형 3은 30초)</p></div></div>';
   h+=summaryCard(st);
+  /* 다이아 단어(6단계 완전 정복 stage 7)가 1장 이상일 때만 — 지금 복습하기 요약 카드 바로 아래 · 안내 배너 위 */
+  const diaN=diamondWords().length;
+  if(diaN>0) h+='<button type="button" class="flipentry" id="flipGo" aria-label="다이아 단어 랜덤 카드 훑기">'+
+    '<span class="feic">🃏</span>'+
+    '<span class="fetx"><b>다이아 단어 랜덤 카드</b><small>다이아 단어 '+diaN+'장 · 탭해서 뒤집으며 훑기</small></span>'+
+    '<span class="fego">›</span></button>';
   if(locked){
     const ready=st.dueShort;
     h+='<div class="lockbar" role="alert" id="lockBar"><div class="lockhd">'+IC.lock+'<b>복습 먼저 해주세요</b></div>'+
@@ -1011,6 +1132,7 @@ function renderHome(keepScroll){
   if(!keepScroll) scrollTop();
   const g=$('#rvGo'); if(g) g.onclick=()=>startReview();
   const rf=$('#rvFirst'); if(rf) rf.onclick=()=>startReview();
+  const fg=$('#flipGo'); if(fg) fg.onclick=()=>startFlip('home');
   app.querySelectorAll('.d[data-day]').forEach(b=>{
     b.onclick=()=>{
       const d=+b.dataset.day;
@@ -1044,21 +1166,37 @@ function intro(d){
     '틀리거나 시간 초과된 단어는 <b>복습 1단계</b>에 자동으로 등록돼요.<br>'+
     '모든 문제를 풀고 <b>100점</b>을 받으면 수료증이 나옵니다.</p>'+
     '<label class="lb" for="nm">응시자 이름</label>'+
-    '<input id="nm" placeholder="수료증에 표시할 이름" maxlength="20" autocomplete="off" enterkeyhint="done" value="'+esc(LEGACY_NAME)+'">'+
+    '<div class="nmrow" id="nmRow">'+
+      (LEGACY_NAME?'<b class="nmval" id="nmVal">'+esc(LEGACY_NAME)+'</b><button type="button" class="nmchg" id="nmChg">이름 변경</button>':'')+
+      '<input id="nm" placeholder="수료증에 표시할 이름" maxlength="20" autocomplete="off" enterkeyhint="done" value="'+esc(LEGACY_NAME)+'"'+(LEGACY_NAME?' hidden':'')+'>'+
+    '</div>'+
     '<p id="er" class="er" role="alert"></p>'+
     '<button type="button" class="nx" id="st">시험 시작하기</button>';
   app.innerHTML=h;
   const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
   const start=()=>{
-    const el=$('#nm'); const n=(el?el.value:'').trim().slice(0,20);
-    if(!n){ const er=$('#er'); if(er) er.textContent='응시자 이름을 입력해 주세요.'; if(el) el.focus(); return; }
+    const el=$('#nm'); const editing=!!(el&&!el.hidden);
+    const n=(editing?el.value:LEGACY_NAME).trim().slice(0,20);
+    if(!n){ const er=$('#er'); if(er) er.textContent='응시자 이름을 입력해 주세요.'; if(el){ el.hidden=false; el.focus(); } return; }
+    if(n!==LEGACY_NAME){ try{ localStorage.setItem('v500n',n); }catch(e){} LEGACY_NAME=n; syncCertNames(n); }
     runExam(d,n);
   };
   const stb=$('#st'); if(stb) stb.onclick=start;
+  const chg=$('#nmChg');
+  if(chg) chg.onclick=()=>{
+    const el=$('#nm'); if(!el) return;
+    el.hidden=false; el.value=LEGACY_NAME;
+    const val=$('#nmVal'); if(val) val.hidden=true; chg.hidden=true;
+    el.focus(); try{ el.setSelectionRange(el.value.length,el.value.length); }catch(e){}
+  };
   const nm=$('#nm'); if(nm){
-    nm.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); start(); } });
-    nm.focus();
+    nm.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); start(); } });
+    nm.addEventListener('change',()=>{   /* 이름을 고친 뒤 시험을 시작하지 않고 나가도 바로 저장 */
+      const v=nm.value.trim().slice(0,20);
+      if(v&&v!==LEGACY_NAME){ try{ localStorage.setItem('v500n',v); }catch(e){} LEGACY_NAME=v; syncCertNames(v); }
+    });
   }
+  if(nm && !LEGACY_NAME) nm.focus();   /* 이름이 아직 없을 때만 자동 포커스(키보드) */
 }
 
 /* ---------- 잠금 안내 ---------- */
@@ -1802,6 +1940,206 @@ function finishReview(){
   const rm=$('#rvMore'); if(rm) rm.onclick=()=>startReview();
   const hb=$('#homeBtn'); if(hb) hb.onclick=()=>renderHome();
 }
+
+
+/* ---------- 시안 A · 다이아 단어 랜덤 뒤집기 카드 ----------
+   6단계(7일)까지 모두 통과한 완전 정복 단어(v500_s2_review stage === 7) 전용 ·
+   읽기 전용 유지 모드: v500_s2_review · v500_s2_scores · v500_s2_cert · v500_s2_tier 를 수정하지 않는다.
+   새 저장 키 없음 · 세션은 메모리(FL)에만 존재. 헷갈려요는 이번 세션 큐 맨 뒤에 한 번 더 넣기만 한다. */
+let FL=null;
+let _flCtx=null, _flResizeT=null;
+function diamondWords(){
+  const out=[];
+  for(const k in RV.w){
+    const r=RV.w[k]; if(!r||r.stage!==MASTER) continue;
+    const w=recWord(r); if(!w) continue;
+    out.push({day:r.day, idx:r.idx, w:w});
+  }
+  return out;
+}
+function flMeasure(text,size,weight){
+  try{
+    if(!_flCtx){ _flCtx=document.createElement('canvas').getContext('2d'); }
+    if(!_flCtx) return String(text).length*size*0.92;
+    _flCtx.font=(weight||900)+' '+size+'px '+CFONT;
+    return _flCtx.measureText(String(text)).width;
+  }catch(e){ return String(text).length*size*0.92; }
+}
+function flipSizeEn(text,maxW,start,min){
+  let s=start;
+  while(s>min && flMeasure(text,s,900)>maxW*0.97) s-=2;
+  return s;
+}
+function flipSizeKo(text,maxW,start,min,maxLines){
+  let s=start;
+  while(s>min && flMeasure(text,s,900)>maxW*0.97*(maxLines||2)) s-=2;
+  return s;
+}
+function flipCfWords(day,word){
+  const cf=(D[day]&&D[day].cf)||[];
+  for(const g of cf){ if(g && g.indexOf(word)>=0) return g.filter(x=>x!==word); }
+  return [];
+}
+function flipTipHTML(day,w){
+  const raw=String(w[2]||'').trim();
+  let kr='', en='';
+  if(raw){
+    const isEn=s=>/^[\x20-\x7E]+$/.test(s);
+    const parts=raw.split(' · ');
+    if(parts.length>1){
+      const enP=parts.filter(isEn), krP=parts.filter(s=>!isEn(s));
+      if(enP.length&&krP.length){ en=enP.join(' · '); kr=krP.join(' · '); }
+      else kr=raw;
+    } else if(isEn(raw)) en=raw; else kr=raw;
+  }
+  if(kr||en){
+    let t='';
+    if(kr){
+      const krHtml=esc(kr).replace(/동의어:?\s*([A-Za-z][A-Za-z .'-]*?)\s*\(/g,'동의어 <b>$1</b>(');
+      t+='<div class="fltiptxt">'+krHtml+'</div>';
+    }
+    if(en) t+='<div class="'+(kr?'fltipen':'fltiptxt en')+'">'+esc(en)+'</div>';
+    return '<div class="fltip"><div class="fltiplbl">💡 핵심 팁</div>'+t+'</div>';
+  }
+  /* 해설이 없는 단어는 혼동군(cf)이 있으면 함께 보여 준다 */
+  const cf=flipCfWords(day,w[0]);
+  if(cf.length) return '<div class="fltip"><div class="fltiplbl">💡 핵심 팁</div><div class="fltiptxt">헷갈리기 쉬운 단어 <b>'+esc(cf.join(' · '))+'</b></div></div>';
+  return '';
+}
+function flipBackName(from){ return from==='reviewTab'?'복습':(from==='dex'?'도감':'홈'); }
+function startFlip(from){
+  const list=diamondWords();
+  if(!list.length){ toast('아직 다이아 단어가 없어요.'); return; }
+  const dir=(FL&&FL.dir)||'en';
+  const src=(from==='reviewTab'||from==='dex')?from:'home';
+  FL={q:sh(list), i:0, dir:dir, flipped:false, again:0, total:list.length, from:src};
+  view='flip'; EX=null; RS=null; clearTimer();
+  setNav(false); document.body.classList.remove('trophy-on'); document.body.classList.add('flip-on');
+  scrollTop();
+  drawFlip();
+}
+function flipBack(){
+  const from=FL?FL.from:'home';
+  FL=null; clearTimer(); document.body.classList.remove('flip-on');
+  if(from==='reviewTab') renderReviewTab();
+  else if(from==='dex') renderDexTab();
+  else renderHome();
+}
+/* 뒷면 내용이 카드 높이를 넘으면 단계적으로 글자·간격을 줄여 잘림을 막는다 (내용·데이터는 그대로) */
+function flipFitBack(){
+  const bf=document.querySelector('.flbackface'); if(!bf) return;
+  const bb=bf.querySelector('.flbackbody'); if(!bb) return;
+  const over=()=>bb.scrollHeight>bb.clientHeight+1 || bf.scrollHeight>bf.clientHeight+1;
+  if(!over()) return;
+  bf.classList.add('fltight');
+  if(!over()) return;
+  bf.classList.add('flcompact');
+  const main=bb.querySelector('.flword, .flmeaning');
+  let guard=0;
+  while(over() && main && guard<5){
+    const cur=parseFloat(main.style.fontSize)||40;
+    const nx=Math.max(22, Math.round(cur-4));
+    if(nx>=cur) break;
+    main.style.fontSize=nx+'px'; guard++;
+  }
+  if(!over()) return;
+  bf.classList.add('flcompact2');
+  while(over() && main && guard<10){
+    const cur=parseFloat(main.style.fontSize)||40;
+    const nx=Math.max(20, Math.round(cur-4));
+    if(nx>=cur) break;
+    main.style.fontSize=nx+'px'; guard++;
+  }
+}
+function drawFlip(){
+  const F=FL; if(!F) return;
+  if(F.i>=F.q.length){ drawFlipDone(); return; }
+  try{ if(window.speechSynthesis&&speechSynthesis.speaking){ speechSynthesis.cancel(); } }catch(e){}
+  const it=F.q[F.i], w=it.w, dir=F.dir;
+  const maxW=Math.max(190, Math.min(520, window.innerWidth||390) - 32 - 46);
+  const word=String(w[0]||''), meaning=String(w[1]||'');
+  const enSize=flipSizeEn(word,maxW,dir==='en'?68:62,26);
+  const koSize=flipSizeKo(meaning,maxW,dir==='en'?46:50,24,2);
+  const frontMain=dir==='en'
+    ? '<div class="flword" style="font-size:'+enSize+'px">'+esc(word)+'</div>'
+    : '<div class="flmeaning" style="font-size:'+koSize+'px">'+esc(meaning)+'</div>';
+  const backMain=dir==='en'
+    ? '<div class="flmeaning" style="font-size:'+koSize+'px">'+esc(meaning)+'</div>'
+    : '<div class="flword" style="font-size:'+enSize+'px">'+esc(word)+'</div>';
+  const frontHint=dir==='en'?'탭해서 뜻 보기':'탭해서 단어 보기';
+  const exHtml=esc(String(w[3]||'')).split('___').join('<mark>'+esc(word)+'</mark>');
+  const krHtml=esc(String(w[4]||'')).split('___').join(esc(meaning));
+  const tip=flipTipHTML(it.day,w);
+  const pct=Math.round((F.i+1)/F.q.length*100);
+  const chips='<div class="flctop"><span class="fldaychip">Day '+it.day+'</span><span class="fldia">◆ 다이아</span></div>';
+  app.innerHTML='<div class="flipwrap">'+
+    '<div class="fltop">'+
+      '<button type="button" class="flback" id="flBack">'+IC.back+'<span>'+flipBackName(F.from)+'</span></button>'+
+      '<div class="flseg" role="tablist" aria-label="카드 방향">'+
+        '<button type="button" role="tab" class="'+(dir==='en'?'on':'')+'" data-fdir="en" aria-selected="'+(dir==='en'?'true':'false')+'">영→한</button>'+
+        '<button type="button" role="tab" class="'+(dir==='ko'?'on':'')+'" data-fdir="ko" aria-selected="'+(dir==='ko'?'true':'false')+'">한→영</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="flprog"><div class="flprogTxt">'+(F.i+1)+' / '+F.q.length+' <span>· 다이아 단어</span></div><div class="flpb"><i style="width:'+pct+'%"></i></div></div>'+
+    '<div class="flcardwrap"><div class="flcard'+(F.flipped?' flipped':'')+'" id="flCard" role="button" tabindex="0" aria-label="'+esc(word)+' · 카드를 탭해서 뒤집기">'+
+      '<div class="flinner">'+
+        '<div class="flface flfrontface">'+chips+
+          '<div class="flfrontbody">'+frontMain+'<div class="flhint">'+IC.repeat+'<span>'+frontHint+'</span></div></div>'+
+        '</div>'+
+        '<div class="flface flbackface">'+chips+
+          '<div class="flbackbody">'+backMain+
+            '<div class="flex">'+exHtml+'</div>'+
+            '<div class="flexkr">'+krHtml+'</div>'+
+            tip+
+          '</div>'+
+          '<div class="flhint">'+IC.repeat+'<span>탭해서 앞면 보기</span></div>'+
+        '</div>'+
+      '</div>'+
+    '</div></div>'+
+    '<div class="flbtns">'+
+      '<button type="button" class="flb2" id="flAgain"><span>헷갈려요</span>'+IC.repeat+'</button>'+
+      '<button type="button" class="flb1" id="flKnow"><span>알아요</span>'+IC.check+'</button>'+
+    '</div>'+
+    '<p class="flnote">헷갈려요를 누르면 이번 세션 맨 뒤에 한 번 더 나와요.</p>'+
+  '</div>';
+  const bk=$('#flBack'); if(bk) bk.onclick=()=>flipBack();
+  flipFitBack();
+  if(document.fonts&&document.fonts.ready&&!drawFlip._fr){ drawFlip._fr=1; document.fonts.ready.then(()=>{ if(view==='flip'&&FL) drawFlip(); }).catch(()=>{}); }
+  const card=$('#flCard');
+  if(card){
+    const toggle=()=>{ F.flipped=!F.flipped; card.classList.toggle('flipped',F.flipped); };
+    card.onclick=toggle;
+    card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  }
+  app.querySelectorAll('[data-fdir]').forEach(b=>{
+    b.onclick=()=>{ const d2=b.dataset.fdir; if(F.dir===d2) return; F.dir=d2; F.flipped=false; drawFlip(); };
+  });
+  const ag=$('#flAgain'); if(ag) ag.onclick=()=>{ F.q.push(it); F.again++; F.i++; F.flipped=false; scrollTop(); drawFlip(); };
+  const kn=$('#flKnow'); if(kn) kn.onclick=()=>{ F.i++; F.flipped=false; scrollTop(); drawFlip(); };
+}
+function drawFlipDone(){
+  const F=FL; if(!F) return;
+  app.innerHTML='<div class="flipwrap">'+
+    '<div class="fltop"><button type="button" class="flback" id="flBack">'+IC.back+'<span>'+flipBackName(F.from)+'</span></button><span></span></div>'+
+    '<div class="flipdone">'+
+      '<div class="fldoneic">'+IC.check+'</div>'+
+      '<h2>다이아 단어 '+F.total+'장 훑기 끝!</h2>'+
+      '<p class="fldonesub">'+(F.again?('헷갈려요로 다시 본 카드 '+F.again+'장까지 모두 훑었어요.'):('다이아 단어 '+F.total+'장을 모두 훑었어요.'))+'</p>'+
+      '<div class="fldonebtns">'+
+        '<button type="button" class="nx" id="flAgainAll">'+IC.repeat+' 다시 섞어 훑기</button>'+
+        '<button type="button" class="nx2" id="flHome">홈으로</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+  const bk=$('#flBack'); if(bk) bk.onclick=()=>flipBack();
+  const ra=$('#flAgainAll'); if(ra) ra.onclick=()=>startFlip(F.from);
+  const hm=$('#flHome'); if(hm) hm.onclick=()=>flipBack();
+}
+window.addEventListener('resize',()=>{
+  if(view!=='flip'||!FL) return;
+  clearTimeout(_flResizeT);
+  _flResizeT=setTimeout(()=>{ if(view==='flip'&&FL) drawFlip(); },160);
+});
 
 /* ---------- 시작 ---------- */
 evalTiers(true);
