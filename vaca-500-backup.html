@@ -555,10 +555,13 @@ body.flip-on #ft{display:none}
 .drwait{font-size:14.5px;margin:4px 0 2px;line-height:1.55;color:var(--ink);font-weight:600}
 .drgo{margin-top:6px}
 .drgoal{font-size:12.5px;color:var(--sub);margin:8px 0 0;line-height:1.5}
-.stguide{margin:8px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
-.stguide li{font-size:13.5px;line-height:1.5}
-.stguide li b{display:block;font-size:14px}
-.stguide li span{color:var(--sub)}
+.stguide{margin:10px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:14px}
+.stguide li{font-size:13.5px;line-height:1.55}
+.stguide li b{display:block;font-size:14px;margin-bottom:2px}
+.stguide li span{display:block;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.stguide li em{font-style:normal;color:var(--ink);font-weight:600}
+.stguide li i{font-style:normal;white-space:nowrap}
+@media (max-width:380px){.stguide{padding-left:18px}.stguide li{font-size:13px;letter-spacing:-.02em}}
 .daycard p{margin:6px 0}
 .daycard .dw{font-size:15.5px;line-height:1.6;margin:6px 0 10px}
 .dcardline{margin-top:8px}
@@ -897,6 +900,15 @@ const DSTAGES={
   4:{n:4,kind:'full',wait:'24시간 후',waitMs:24*60*60*1000,title:'4단계(전체 40개)',short:'4단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞혀야 기본 카드!',goal:'40/40 → 기본 카드 + 다음 Day 열림 · 5단계(3일 후)'},
   5:{n:5,kind:'full',wait:'3일 후',waitMs:3*24*60*60*1000,title:'5단계(전체 40개)',short:'5단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞히면 골드 카드!',goal:'40/40 → 골드 카드 · 6단계(7일 후)'},
   6:{n:6,kind:'full',wait:'7일 후',waitMs:7*24*60*60*1000,title:'6단계(전체 40개)',short:'6단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞히면 다이아 카드!',goal:'40/40 → 다이아 카드 + 뒤집기 카드 20장'}
+};
+/* `단계 한눈에` 안내 전용 표시 문구 — [첫 줄 설명, 둘째 줄 결과, 괄호 안내(있을 때만)]. DSTAGES(카드·시험 안내)는 그대로 둔다. */
+const SGUIDE={
+  1:['첫 학습에서 틀린 단어만 다시 풀어요.','다 맞히면 2단계 진출','10분 후 복습 가능'],
+  2:['Day 전체 40문제를 다시 풀어요.','만점은 4단계 직행 · 틀리면 3단계','1시간 후'],
+  3:['2단계에서 틀린 단어만 다시 풀어요.','다 맞히면 4단계 진출','24시간 후 복습 가능'],
+  4:['Day 전체 40문제를 다시 풀어요.','만점이면 기본 카드 + 다음 Day 열림','3일 후 5단계'],
+  5:['Day 전체 40문제를 다시 풀어요.','만점이면 골드 카드','7일 후 6단계'],
+  6:['Day 전체 40문제를 다시 풀어요.','만점이면 다이아 카드 + 뒤집기 카드 20장','']
 };
 const FLOW_KEY='v500_s2_dayflow';
 let DF={};
@@ -1466,7 +1478,7 @@ function renderReviewTab(keepScroll){
     h+='</div></section>';
   }
   h+='<section class="tier" aria-label="Day 복습 6단계 안내"><div class="tierhd"><span class="chip is-long">복습 6단계</span><h2>단계 한눈에</h2></div><ol class="stguide">'+
-    [1,2,3,4,5,6].map(n=>{ const m=DSTAGES[n]; return '<li><b>'+esc(m.title)+'</b><span>'+esc(m.what)+' '+esc(m.goal)+'</span></li>'; }).join('')+
+    [1,2,3,4,5,6].map(n=>{ const m=DSTAGES[n], g=SGUIDE[n]; return '<li><b>'+esc(m.title)+'</b><span>'+esc(g[0])+'<br><em>'+esc(g[1])+(g[2]?' <i>('+esc(g[2])+')</i>':'')+'</em></span></li>'; }).join('')+
   '</ol><p class="tfoot">2·4·5·6단계는 전체 40문제예요. 4·5·6단계에서 틀리면 등급은 그대로이고 <b>언제든 즉시 다시 도전</b>할 수 있어요.</p></section>';
   app.innerHTML=h;
   setNav(true,'review');
