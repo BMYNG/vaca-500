@@ -502,6 +502,41 @@ body.flip-on #ft{display:none}
 @media (min-width:341px) and (max-width:374px){
   .flipentry .fetx small{font-size:12.5px}
 }
+/* ============ Day 단위 6단계 복습 흐름 ============ */
+.d small{white-space:nowrap}
+.d.due{border-color:var(--ac);background:var(--acl)}
+.d.due small{color:var(--ac);font-weight:700}
+.d.ok.due{border-color:var(--ac)}
+.sc small{font-size:24px;font-weight:700;color:var(--sub)}
+.stp6{display:flex;gap:5px;margin:8px 0 6px}
+.stp6 i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:var(--card);border:1.5px solid var(--ln);color:var(--sub);flex:none}
+.stp6 i.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.stp6 i.cur{background:var(--ac);border-color:var(--ac);color:#fff}
+.dlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.drow{border:1.5px solid var(--ln);border-radius:16px;padding:12px 13px;background:var(--bg)}
+.drow.due{border-color:var(--ac);background:var(--acl)}
+.drhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drday{font-size:16px;font-weight:800}
+.drstage{font-size:14px;font-weight:700;color:var(--ink)}
+.drdue{margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:var(--ac);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.drwhat{font-size:13.5px;color:var(--sub);margin:4px 0 8px;line-height:1.5}
+.drwait{font-size:14.5px;margin:4px 0 2px;line-height:1.55;color:var(--ink);font-weight:600}
+.drgo{margin-top:6px}
+.drgoal{font-size:12.5px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+.stguide{margin:8px 0 0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
+.stguide li{font-size:13.5px;line-height:1.5}
+.stguide li b{display:block;font-size:14px}
+.stguide li span{color:var(--sub)}
+.daycard p{margin:6px 0}
+.daycard .dw{font-size:15.5px;line-height:1.6;margin:6px 0 10px}
+.dcardline{margin-top:8px}
+.lockcard .nx{margin-top:10px}
+.lockcard .b{display:flex;justify-content:center;width:100%}
+.back2{display:flex;justify-content:center;width:100%;margin-top:10px}
+@media (max-width:340px){
+  .d small{font-size:10px;letter-spacing:-.2px}
+  .drstage{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -515,15 +550,16 @@ body.flip-on #ft{display:none}
    필수 동사 500 · 25일 암기 (final · Day 1~25 500동사 완전판)
    - 원본 BMYNG/vaca-500 Day 1~25 데이터(단어 500·예문·직독해석·혼동군 cf·오답 보기 w[5]·유형 3종) 100% 보존
    - v3 기능 전체 보존 + 기존 학생 기록(v500·v500n·v500c·v500_cert·v500_review)은 삭제하지 않고 그대로 보존
-   - 시즌 2(새 출발): Day 1은 누구나 열림 · Day 2~25는 Day N-1을 100점 통과하면 하나씩 열리는 순차 잠금(v500_s2_* 키)
+   - 시즌 2(새 출발): Day 1은 누구나 열림 · Day N(2~25)은 Day N-1의 4단계(전체 40개)를 40/40 통과하면 열림(v500_s2_* 키)
    - 수료증 글씨/이스케이프/이모지 → Noto Sans KR + escapeHtml + 인라인 SVG + Canvas PNG
    - 타이머 Date.now 기준, next() 중복 가드, speechSynthesis 안정화
-   - 2단 6단계 복습(토익 700 단어컷 기준): 단기 4칸 필수 → 완료 단어, 장기 2칸 선택 → 완전 정복
+   - Day 단위 6단계 복습(v500_s2_dayflow): 1단계 틀린 것만(바로) → 2단계 전체 40개(10분 후) → 3단계 틀린 것만(1시간 후) → 4단계 전체 40개(24시간 후·40/40 → 기본 카드+다음 Day) → 5단계 전체 40개(3일 후·골드) → 6단계 전체 40개(7일 후·다이아+뒤집기 카드 20장)
+   - 첫 학습은 Day마다 1회뿐(재시험·점수 재받기 차단). 첫 학습 40/40이어도 예외 없이 2·4단계 필수! 1·3단계는 틀린 것만, 2·4·5·6단계는 전체 40개
    - v3: 하단 3탭(Day 학습 · 복습 · 도감 N/25), 25일 5티어 진화 수집 도감(고유 SVG 보석 25종),
      다크 트로피 카드 수료증(시험 100점 화면 + 도감 상세 모달)과 1200×1500 Canvas PNG 저장
      - 점수 배지·이름·등급명·날짜는 선명한 HTML/Canvas 텍스트 레이어, 보석은 글자 없는 순수 벡터 SVG
      - 진행도는 새 시즌 키 v500_s2_scores(점수)·v500_s2_cert(수료 이름·날짜)·v500_s2_review(복습)에만 기록
-   - 수료증 3단계 띠(v500_s2_tier): 기본 1단계(오답 후 재도전 100점) · 골드 4단계(첫 만점 또는 단기 4단계 완주) · 다이아 6단계(장기 3일·7일까지 완전 정복)
+   - 수료증 3단계 띠(v500_s2_tier): 기본(4단계 40/40 통과) · 골드(5단계 3일 후 40/40) · 다이아(6단계 7일 후 40/40) — 승급만 가능(강등 없음)
    - 최초 1회 시작 안내(시험 안내 + 이름 입력) → 이후에는 안내 없이 바로 학습(Day 카드·재도전 바로 시험 시작), 홈 아래 '시험 안내 · 이름 변경'
    ===================================================================== */
 
@@ -741,7 +777,7 @@ function dateDisp(iso){ if(!iso) return ''; const s=String(iso).trim(); const m=
 function certRec(d){
   const r=CERT[d]&&typeof CERT[d]==='object'?CERT[d]:{};
   let n=String(r.n||''), dt=String(r.d||'');
-  if(!n&&S[d]===100) n=LEGACY_NAME;
+  if(!n&&hasCard(d)) n=LEGACY_NAME;
   return {n:n, dt:dt};
 }
 function setCertRec(d,nm){ CERT[d]={n:String(nm==null?'':nm).slice(0,20), d:todayStr()}; saveCert(); }
@@ -751,9 +787,9 @@ function syncCertNames(nm){
   for(const k in CERT){ const r=CERT[k]; if(r&&typeof r==='object'&&r.n&&r.n!==nm){ r.n=nm; ch=true; } }
   if(ch) saveCert();
 }
-function countGot(){ let n=0; for(let d=1;d<=25;d++){ if(S[d]===100) n++; } return n; }
-/* ---------- 순차 잠금(시즌 2): Day 1은 누구나 열림 · Day N(2~25)은 Day N-1을 100점 통과해야 열림 ---------- */
-function dayOpen(d){ return d<=1 || S[d-1]===100; }
+function countGot(){ let n=0; for(let d=1;d<=25;d++){ if(cardOf(d)) n++; } return n; }
+/* ---------- 순차 잠금(시즌 2): Day 1은 누구나 열림 · Day N(2~25)은 Day N-1의 4단계 통과(stage>=5 또는 기존 v500_s2_tier) 시 열림 ---------- */
+function dayOpen(d){ if(d<=1) return true; const p=DF[d-1]; if(p&&(p.stage|0)>=5) return true; return !!TIERT[d-1]; }
 
 const RV_KEY=RV2_KEY;   /* 새 시즌 복습 기록 — 기존 v500_review는 보존 */
 const MASTER=7;            /* 6단계까지 통과 → 완전 정복 */
@@ -797,21 +833,140 @@ function saveReview(){ try{ localStorage.setItem(RV_KEY,JSON.stringify(RV)); }ca
    승급만 가능(기본→골드→다이아) · 새 키 v500_s2_tier (기존 v500* 키는 그대로 보존) */
 const TIER_KEY='v500_s2_tier';
 const TIER_INFO={
-  base:{rank:1,step:1,badge:'기본',chip:'1단계 · 기본',bar:'1 / 3',note:'단기 4단계 완주 시 골드 띠!',ribbon:''},
-  gold:{rank:2,step:2,badge:'골드 띠',chip:'4단계 · 골드 띠',bar:'2 / 3',note:'3일·7일 복습 완료 시 다이아 띠!',ribbon:'GOLD · 4단계'},
-  diamond:{rank:3,step:3,badge:'다이아 띠',chip:'6단계 · 다이아 띠',bar:'3 / 3',note:'장기 복습 6단계 완전 정복!',ribbon:'◆ DIAMOND 6'}
+  base:{rank:1,step:1,badge:'기본',chip:'기본 카드',bar:'1 / 3',note:'5단계 3일 후 40/40 → 골드 띠',ribbon:''},
+  gold:{rank:2,step:2,badge:'골드 띠',chip:'골드 띠',bar:'2 / 3',note:'6단계 7일 후 40/40 → 다이아 띠',ribbon:'GOLD · 5단계'},
+  diamond:{rank:3,step:3,badge:'다이아 띠',chip:'다이아 띠',bar:'3 / 3',note:'6단계 완전 정복! 다이아 카드',ribbon:'DIAMOND · 6단계'}
 };
 let TIERT={};
 try{
   const raw=localStorage.getItem(TIER_KEY);
   const o=raw?JSON.parse(raw):null;
   if(o&&typeof o==='object'&&!Array.isArray(o)){
-    for(const k in o){ const d=k|0; if(d>=1&&d<=25&&(o[k]==='gold'||o[k]==='diamond')) TIERT[d]=o[k]; }
+    for(const k in o){ const d=k|0; if(d>=1&&d<=25&&(o[k]==='base'||o[k]==='gold'||o[k]==='diamond')) TIERT[d]=o[k]; }
   }
 }catch(e){ TIERT={}; }
 const saveTier=()=>{ try{ localStorage.setItem(TIER_KEY,JSON.stringify(TIERT)); }catch(e){} };
 function tierRank(t){ return t==='diamond'?3:t==='gold'?2:1; }
-function certTier(d){ if(S[d]!==100) return null; return TIERT[d]==='diamond'?'diamond':(TIERT[d]==='gold'?'gold':'base'); }
+function tierVal(t){ return t==='diamond'?3:t==='gold'?2:t==='base'?1:0; }
+function raiseTier(d,t){ if(tierVal(t)>tierVal(TIERT[d])){ TIERT[d]=t; saveTier(); return true; } return false; }
+
+/* ---------- Day 단위 6단계 복습·수료 흐름 (새 키 v500_s2_dayflow) ----------
+   stage 0(미시작) · 1(틀린 것만·바로) · 2(전체 40개·10분 후) · 3(틀린 것만·1시간 후)
+         4(전체 40개·24시간 후 → 40/40 기본 카드 + 다음 Day 열림) · 5(전체 40개·3일 후 → 골드)
+         6(전체 40개·7일 후 → 다이아 + 뒤집기 카드 20장) · 7(완전 정복)
+   기존 키(v500n·v500_s2_scores·v500_s2_cert·v500_s2_tier·v500_s2_review·구 v500*)는 지우지 않고 보존한다. */
+const DSTAGES={
+  1:{n:1,kind:'wrong',wait:'바로',waitMs:0,title:'1단계(틀린 것만 복습)',short:'1단계 틀린 것만',what:'첫 학습에서 틀린 단어만 다시 풀어요.',goal:'오답 0개 → 2단계(10분 후 전체 40개)'},
+  2:{n:2,kind:'full',wait:'10분 후',waitMs:10*60*1000,title:'2단계(전체 복습)',short:'2단계 전체 40개',what:'Day 전체 40문제를 다시 풀어요.',goal:'40/40 → 3단계 건너뛰고 4단계 · 오답 있으면 3단계(1시간 후)'},
+  3:{n:3,kind:'wrong',wait:'1시간 후',waitMs:60*60*1000,title:'3단계(틀린 것만 복습)',short:'3단계 틀린 것만',what:'2단계에서 틀린 단어만 다시 풀어요.',goal:'오답 0개 → 4단계(24시간 후 전체 40개)'},
+  4:{n:4,kind:'full',wait:'24시간 후',waitMs:24*60*60*1000,title:'4단계(전체 40개)',short:'4단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞혀야 기본 카드!',goal:'40/40 → 기본 카드 + 다음 Day 열림 · 5단계(3일 후)'},
+  5:{n:5,kind:'full',wait:'3일 후',waitMs:3*24*60*60*1000,title:'5단계(전체 40개)',short:'5단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞히면 골드 카드!',goal:'40/40 → 골드 카드 · 6단계(7일 후)'},
+  6:{n:6,kind:'full',wait:'7일 후',waitMs:7*24*60*60*1000,title:'6단계(전체 40개)',short:'6단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞히면 다이아 카드!',goal:'40/40 → 다이아 카드 + 뒤집기 카드 20장'}
+};
+const FLOW_KEY='v500_s2_dayflow';
+let DF={};
+try{
+  const raw=localStorage.getItem(FLOW_KEY);
+  const o=raw?JSON.parse(raw):null;
+  if(o&&typeof o==='object'&&!Array.isArray(o)){
+    for(const k in o){
+      const d=k|0, r=o[k];
+      if(d<1||d>25||!r||typeof r!=='object') continue;
+      const sg=r.stage|0;
+      DF[d]={stage:(sg>=0&&sg<=7)?sg:0,dueAt:Math.max(0,Number(r.dueAt)||0),
+        wrongIds:Array.isArray(r.wrongIds)?r.wrongIds.map(x=>x|0).filter(x=>x>=0&&x<20):[],
+        firstDone:r.firstDone===true,firstScore:Math.max(0,Number(r.firstScore)||0),tries:Math.max(0,Number(r.tries)||0)};
+    }
+  }
+}catch(e){ DF={}; }
+const saveDF=()=>{ try{ localStorage.setItem(FLOW_KEY,JSON.stringify(DF)); }catch(e){} };
+function mkFlow(stage,dueAt,wrongIds,firstDone,firstScore,tries){ return {stage:stage,dueAt:dueAt,wrongIds:wrongIds||[],firstDone:firstDone!==false,firstScore:firstScore||0,tries:tries||0}; }
+function ensureDF(d){ if(!DF[d]) DF[d]=mkFlow(0,0,[],false,0,0); return DF[d]; }
+/* 카드 등급: 없음(null) · base(기본) · gold(골드) · diamond(다이아) — DF 단계와 기존 v500_s2_tier 중 높은 쪽 */
+function cardOf(d){
+  const f=DF[d], t=TIERT[d];
+  if((f&&(f.stage|0)>=7)||t==='diamond') return 'diamond';
+  if((f&&(f.stage|0)>=6)||t==='gold') return 'gold';
+  if((f&&(f.stage|0)>=5)||t==='base') return 'base';
+  return null;
+}
+function hasCard(d){ return !!cardOf(d); }
+function certTier(d){ return cardOf(d); }
+/* Day 20단어 전부를 다이아(완전 정복 stage 7)로 등록 → 랜덤 뒤집기 카드 20장 */
+function registerDiamondWords(d,now){
+  const W=D[d]&&D[d].w; if(!W) return 0; let n=0;
+  W.forEach((w,wi)=>{
+    const key=wordKey(d,w[0]), prev=RV.w[key];
+    if(prev&&prev.stage===MASTER&&prev.day===d) return;   /* 이미 다이아 단어는 손대지 않고 그대로 유지 */
+    RV.w[key]={day:d,idx:wi,w:w[0],stage:MASTER,due:0,added:(prev&&prev.added)||now,last:now,ok:Math.max((prev&&prev.ok)||0,6),no:(prev&&prev.no)||0};
+    n++;
+  });
+  if(n) saveReview();
+  return n;
+}
+/* 기존 학생(v500_s2_scores·v500_s2_tier·v500_s2_review) → 새 Day 흐름으로 이관 (등급은 절대 강등하지 않음) */
+function migrateFlow(){
+  const now=Date.now(); let ch=false;
+  for(let d=1;d<=25;d++){
+    if(DF[d]) continue;
+    if(!D[d]) continue;
+    const t=TIERT[d], s=S[d];
+    const certified=(s===100)||t==='base'||t==='gold'||t==='diamond';
+    const ws=dayReviewWords(d);
+    if(t==='diamond' || (certified && ws.length>0 && ws.every(r=>r.stage===MASTER))){
+      DF[d]=mkFlow(7,0,[],true,(s===100?s:(ws.length?100:0)),1);
+      if(t!=='diamond'){ TIERT[d]='diamond'; }
+      registerDiamondWords(d,now);
+      ch=true;
+    } else if(t==='gold'){
+      DF[d]=mkFlow(6,now,[],true,(s===100?s:100),1); ch=true;
+    } else if(certified){
+      DF[d]=mkFlow(5,now+DSTAGES[5].waitMs,[],true,(s===100?s:100),1); ch=true;
+    } else if(s!==undefined && s!==null){
+      const ids=[]; ws.forEach(r=>{ if(r.stage!==MASTER && ids.indexOf(r.idx)<0) ids.push(r.idx); }); ids.sort((a,b)=>a-b);
+      DF[d]=mkFlow(1,now,ids,true,Number(s)||0,1); ch=true;
+    }
+  }
+  /* 등급이 단계보다 앞서 있으면 단계를 끌어올린다(강등 없음) */
+  for(let d=1;d<=25;d++){
+    const f=DF[d]; if(!f||!f.firstDone) continue;
+    if(TIERT[d]==='diamond' && (f.stage|0)<7){ f.stage=7; f.dueAt=0; f.wrongIds=[]; registerDiamondWords(d,now); ch=true; }
+    else if(TIERT[d]==='gold' && (f.stage|0)<6){ f.stage=6; f.dueAt=now; f.wrongIds=[]; ch=true; }
+  }
+  if(ch){ saveDF(); try{ localStorage.setItem(TIER_KEY,JSON.stringify(TIERT)); }catch(e){} }
+}
+/* Day 단위 복습 현황 (지금 열린 단계 · 대기 중 단계 · 다음 예정) */
+function flowStats(now){
+  const st={due:[],waiting:[],inProg:0,master:0,cards:countGot(),next:null,dueCount:0,waitCount:0};
+  for(let d=1;d<=25;d++){
+    const f=DF[d]; if(!f||!f.firstDone) continue;
+    const sg=f.stage|0;
+    if(sg>=7){ st.master++; continue; }
+    if(sg<1||sg>6) continue;
+    st.inProg++;
+    const due=Number(f.dueAt)||0;
+    if(due<=now){ st.due.push(d); }
+    else { st.waiting.push(d); if(!st.next||due<st.next.due) st.next={d:d,due:due,stage:sg}; }
+  }
+  st.dueCount=st.due.length; st.waitCount=st.waiting.length;
+  return st;
+}
+/* 남은 시간 표시: 9분 42초 · 1시간 5분 · 2일 3시간 */
+function cdText(ms){
+  const s=Math.max(0,Math.ceil(ms/1000));
+  if(s<60) return s+'초';
+  const m=Math.floor(s/60), ss=s%60;
+  if(m<60) return ss?(m+'분 '+ss+'초'):(m+'분');
+  const h=Math.floor(m/60), mm=m%60;
+  if(h<24) return mm?(h+'시간 '+mm+'분'):(h+'시간');
+  const dd=Math.floor(h/24), hh=h%24;
+  return hh?(dd+'일 '+hh+'시간'):(dd+'일');
+}
+function waitSentence(f,now){
+  const m=DSTAGES[f.stage|0]; if(!m) return '';
+  if((Number(f.dueAt)||0)<=now) return '지금 <b>'+esc(m.title)+'</b> 도전할 수 있어요!';
+  return esc(m.title)+'까지 <b data-cd="'+f.dueAt+'">'+esc(cdText((Number(f.dueAt)||0)-now))+'</b> 남았어요.';
+}
 function dayReviewWords(d){ const out=[]; for(const k in RV.w){ const r=RV.w[k]; if(r&&r.day===d) out.push(r); } return out; }
 /* 그 Day 20개 단어 전체를 장기 3일 칸(5단계)으로 바로 이동 — 한 번에 만점(경로 A) */
 function moveDayToLong(day,now){
@@ -1011,32 +1166,52 @@ function startTimer(sec,onTimeout){
 }
 
 /* ---------- 시간 경과·앱 복귀 시 복습 화면 자동 갱신 ---------- */
-let DUE_SIG='', dueTimer=null;
+let DUE_SIG='', dueTimer=null, cdTimer=null, NOTICE_DAY=0, LAST_RES=null;
 function dueSignature(){
   try{
-    const now=Date.now(), st=reviewStats(now), locked=checkLock(st);
-    return [st.dueAll,st.dueShort,st.dueLong,st.waiting,st.done,st.master,st.total,st.next?Math.ceil((st.next.due-now)/60000):0,locked?1:0,countGot()].join('|');
+    const now=Date.now(), st=flowStats(now);
+    const sigDue=st.due.map(d=>d+':'+(DF[d].stage|0)).join(',');
+    const sigWait=st.waiting.map(d=>d+':'+(DF[d].stage|0)).join(',');
+    return [sigDue,sigWait,st.next?(st.next.due+'/'+st.next.stage+'/'+st.next.d):'0',st.cards,st.master,countGot()].join('|');
   }catch(e){ return ''; }
 }
 function refreshDueView(){
   if(document.visibilityState==='hidden') return;
-  /* 진행 중인 시험·복습 세션은 절대 건드리지 않는다 */
-  if(view==='exam'||view==='review') return;
+  /* 진행 중인 시험 세션은 절대 건드리지 않는다 */
+  if(view==='exam') return;
   const sig=dueSignature();
   if(sig===DUE_SIG) return;
   DUE_SIG=sig;
   if(view==='home'){ renderHome(true); }
   else if(view==='reviewTab'){ renderReviewTab(true); }
+  else if(view==='dayNotice'){ renderDayNotice(NOTICE_DAY, true); }
+  else if(view==='result'&&LAST_RES){ const r=LAST_RES; renderResult(r.E,r.wrIdx,r.correct,r.mode); }
   else if(!navEl.hidden){ setNav(true,curTab); }
 }
 function scheduleDuePoll(){
   clearTimeout(dueTimer); dueTimer=null;
   if(document.visibilityState==='hidden') return;
   let delay=15000;
-  if(view!=='exam'&&view!=='review'){
-    try{ const st=reviewStats(Date.now()); if(st.next){ const ms=st.next.due-Date.now(); if(ms>=0&&ms<delay) delay=Math.max(150,ms+60); } }catch(e){}
+  if(view!=='exam'){
+    try{ const st=flowStats(Date.now()); if(st.next){ const ms=st.next.due-Date.now(); if(ms>=0&&ms<delay) delay=Math.max(150,ms+60); } }catch(e){}
   }
   dueTimer=setTimeout(()=>{ scheduleDuePoll(); refreshDueView(); }, delay);
+}
+/* 대기 시간을 1초마다 다시 그리고, 시간이 차면 refreshDueView로 버튼이 즉시 열리게 한다 */
+function startCountdownTicker(){
+  clearInterval(cdTimer);
+  cdTimer=setInterval(()=>{
+    if(document.visibilityState==='hidden') return;
+    const els=document.querySelectorAll('[data-cd]');
+    if(!els.length) return;
+    const now=Date.now(); let expired=false;
+    els.forEach(el=>{
+      const ts=Number(el.dataset.cd)||0, left=ts-now, txt=cdText(left);
+      if(el.textContent!==txt) el.textContent=txt;
+      if(left<=0) expired=true;
+    });
+    if(expired) refreshDueView();
+  }, 500);
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden'){
@@ -1056,8 +1231,8 @@ function setNav(show,tab){
   if(!show){ navEl.hidden=true; document.body.classList.remove('has-nav','dex-on'); return; }
   curTab=tab||curTab;
   document.body.classList.toggle('dex-on', curTab==='dex');
-  let st=null; try{ st=reviewStats(Date.now()); }catch(e){}
-  const due=st?st.dueAll:0;
+  let st=null; try{ st=flowStats(Date.now()); }catch(e){}
+  const due=st?st.dueCount:0;
   const got=countGot();
   navEl.innerHTML='<div class="navin">'+
     '<button type="button" class="nb'+(curTab==='study'?' on':'')+'" data-tab="study">'+IC.book+'<span>Day 학습</span></button>'+
@@ -1075,76 +1250,82 @@ navEl.addEventListener('click',e=>{
   else if(t==='dex') renderDexTab();
 });
 
-/* ---------- 홈 요약 카드 ---------- */
+/* ---------- 홈 요약 카드 (Day 단위 6단계 흐름) ---------- */
+function nextDueLine(st,now){
+  if(st.due.length){
+    const parts=st.due.slice(0,2).map(d=>'Day '+d+' '+DSTAGES[DF[d].stage|0].short);
+    return '지금 복습할 단계: <b>'+esc(parts.join(' · '))+'</b>'+(st.due.length>2?(' 외 '+(st.due.length-2)+'개'):'');
+  }
+  if(st.next){
+    return 'Day '+st.next.d+' '+waitSentence(DF[st.next.d], now);
+  }
+  return '첫 학습을 마치면 1단계(틀린 것만) 복습이 열려요. 4단계까지 통과하면 기본 카드와 다음 Day가 열려요.';
+}
 function summaryCard(st){
   const now=Date.now();
-  let sub;
-  if(st.dueAll){
-    sub=st.dueLong?('단기 '+st.dueShort+'개 · 장기 '+st.dueLong+'개 열림'):('단기 복습 '+st.dueShort+'개가 열려 있어요');
-  } else if(st.next){
-    const m=STAGES[st.next.stage];
-    sub='다음 복습은 '+untilText(st.next.due-now)+' 뒤 ('+m.name+' · '+m.wait+')';
-  } else {
-    sub='아직 복습할 단어가 없어요. Day 시험에서 틀린 단어가 1단계에 등록돼요.';
-  }
   return '<section class="dash" aria-label="복습 현황">'+
     '<div class="dgrid">'+
-      '<div class="dcell"><span class="dl">오늘 복습</span><b class="dn ac" id="stDue">'+st.dueAll+'<small>개</small></b></div>'+
-      '<div class="dcell"><span class="dl">완료 단어</span><b class="dn okc" id="stDone">'+st.done+'<small>개</small></b></div>'+
+      '<div class="dcell"><span class="dl">오늘 복습</span><b class="dn ac" id="stDue">'+st.dueCount+'<small>개</small></b></div>'+
+      '<div class="dcell"><span class="dl">수집 카드</span><b class="dn okc" id="stDone">'+st.cards+'<small>/25</small></b></div>'+
       '<div class="dcell"><span class="dl">완전 정복</span><b class="dn mtc" id="stMaster">'+st.master+'<small>개</small></b></div>'+
     '</div>'+
-    '<button type="button" class="nx rvgo" id="rvGo"'+(st.dueAll?'':' disabled')+'>'+IC.repeat+' 지금 복습하기'+(st.dueAll?' ('+st.dueAll+')':'')+'</button>'+
-    '<p class="dnote" id="stNote">'+esc(sub)+'</p>'+
+    '<button type="button" class="nx rvgo" id="rvGo"'+(st.dueCount?'':' disabled')+'>'+IC.repeat+' 지금 복습하기'+(st.dueCount?' ('+st.dueCount+')':'')+'</button>'+
+    '<p class="dnote" id="stNote">'+nextDueLine(st,now)+'</p>'+
   '</section>';
 }
 
 /* ---------- 홈 ---------- */
+function dayBtnInfo(d,now){
+  const f=DF[d];
+  if(!f||!f.firstDone) return {sub:'도전',due:false,ok:false,aria:'Day '+d+' 첫 학습 도전 가능'};
+  const sg=f.stage|0;
+  if(sg>=7) return {sub:'다이아',due:false,ok:true,aria:'Day '+d+' 완전 정복 · 다이아 카드'};
+  const due=(Number(f.dueAt)||0)<=now;
+  if(sg===5) return {sub:due?'5단계 도전':'기본',due:due,ok:true,aria:'Day '+d+' '+(due?'5단계 전체 40개 도전 가능':'기본 카드 · 5단계 3일 후')};
+  if(sg===6) return {sub:due?'6단계 도전':'골드',due:due,ok:true,aria:'Day '+d+' '+(due?'6단계 전체 40개 도전 가능':'골드 카드 · 6단계 7일 후')};
+  return {sub:sg+'단계 '+(due?'도전':'대기'),due:due,ok:false,aria:'Day '+d+' '+sg+'단계 '+(due?'도전 가능':'대기 중')};
+}
 function renderHome(keepScroll){
-  view='home'; EX=null; RS=null; clearTimer();
+  view='home'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
-  const st=reviewStats(now);
-  const locked=checkLock(st);
+  const st=flowStats(now);
   let h='<div class="hd"><div class="lg">'+IC.book+'</div><div><h1>필수 동사 500</h1><p class="s">하루 20개 · 25일 · 문제당 15초(유형 3은 30초)</p></div></div>';
   h+=summaryCard(st);
-  /* 다이아 단어(6단계 완전 정복 stage 7)가 1장 이상일 때만 — 지금 복습하기 요약 카드 바로 아래 · 안내 배너 위 */
+  /* 다이아 단어(완전 정복 stage 7)가 1장 이상일 때만 — 지금 복습하기 요약 카드 바로 아래 · 안내 배너 위 */
   const diaN=diamondWords().length;
   if(diaN>0) h+='<button type="button" class="flipentry" id="flipGo" aria-label="다이아 단어 랜덤 카드 훑기">'+
     '<span class="feic">🃏</span>'+
     '<span class="fetx"><b>다이아 단어 랜덤 카드</b><small>다이아 단어 '+diaN+'장 · 탭해서 뒤집으며 훑기</small></span>'+
     '<span class="fego">›</span></button>';
-  if(locked){
-    const ready=st.dueShort;
-    h+='<div class="lockbar" role="alert" id="lockBar"><div class="lockhd">'+IC.lock+'<b>복습 먼저 해주세요</b></div>'+
-      '<p>'+(ready>=LOCK_LIMIT?('지금 바로 풀 수 있는 <b>단기 복습</b>이 <b>'+ready+'개</b> 열렸어요.'):('남은 <b>단기 복습</b>이 <b>'+ready+'개</b> 있어요.'))+' <b>0개</b>가 될 때까지 새 Day 시험은 잠겨요.</p>'+
-      '<button type="button" class="lkbtn" id="rvFirst">'+IC.repeat+' 복습 먼저 하기 ('+ready+')</button></div>';
-  }
   h+='<p class="chainbar" id="chainBar">'+IC.lock+'<span>통과할 때마다 다음 Day가 열려요!</span></p>';
   h+='<h3 class="sec-t">Day 1~25</h3><div class="g">';
   for(let d=1;d<=25;d++){
-    const on=!!D[d], v=S[d];
+    const on=!!D[d];
     if(on && !dayOpen(d)){
       const pv=d-1;
-      h+='<button type="button" class="d seq" data-day="'+d+'" data-seq="1" aria-label="Day '+d+' 잠김 · Day '+pv+'을 완료하면 열려요"><span class="dlock">'+IC.lock+'</span>Day '+d+'<small>잠김</small></button>';
+      h+='<button type="button" class="d seq" data-day="'+d+'" data-seq="1" aria-label="Day '+d+' 잠김 · Day '+pv+' 4단계를 통과하면 열려요"><span class="dlock">'+IC.lock+'</span>Day '+d+'<small>잠김</small></button>';
       continue;
     }
-    const lb=on?(v===100?'수료':v!=null?v+'점':'도전'):'준비 중';
-    const dis=(!on||locked)?' disabled':'';
-    h+='<button type="button" class="d'+(v===100?' ok':'')+(on?'':' off')+(locked&&on?' lk':'')+'" data-day="'+d+'"'+dis+' aria-label="Day '+d+' '+(on?(v!=null?v+'점':'도전 가능'):'준비 중')+'">Day '+d+'<small>'+lb+'</small></button>';
+    if(!on){
+      h+='<button type="button" class="d off" data-day="'+d+'" disabled aria-label="Day '+d+' 준비 중">Day '+d+'<small>준비 중</small></button>';
+      continue;
+    }
+    const info=dayBtnInfo(d,now);
+    h+='<button type="button" class="d'+(info.ok?' ok':'')+(info.due?' due':'')+'" data-day="'+d+'" aria-label="'+esc(info.aria)+'">Day '+d+'<small>'+esc(info.sub)+'</small></button>';
   }
   h+='</div>';
   h+='<p class="hguide"><button type="button" id="guideOpen">시험 안내 · 이름 변경</button></p>';
   app.innerHTML=h;
   setNav(true,'study');
   if(!keepScroll) scrollTop();
-  const g=$('#rvGo'); if(g) g.onclick=()=>startReview();
+  const g=$('#rvGo'); if(g) g.onclick=()=>startDueReview();
   const bgg=$('#guideOpen'); if(bgg) bgg.onclick=()=>renderGuide('edit');
-  const rf=$('#rvFirst'); if(rf) rf.onclick=()=>startReview();
   const fg=$('#flipGo'); if(fg) fg.onclick=()=>startFlip('home');
   app.querySelectorAll('.d[data-day]').forEach(b=>{
     b.onclick=()=>{
       const d=+b.dataset.day;
       /* 순차 잠금 카드: 시험으로 넘어가지 않고 안내만 */
-      if(b.dataset.seq){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); return; }
+      if(b.dataset.seq){ toast('Day '+(d-1)+' 4단계를 통과하면 열려요!'); return; }
       if(b.disabled) return;
       if(!D[d]) return;
       startDay(d);
@@ -1153,14 +1334,25 @@ function renderHome(keepScroll){
   DUE_SIG=dueSignature();
 }
 
-/* ---------- Day 시험 바로 시작 (2026-12-31: 최초 1회 시작 안내·이름 입력 뒤에는 안내 없이 바로 시험) ---------- */
+/* ---------- Day 클릭: 첫 학습(1회) 또는 현재 단계 복습/안내 ---------- */
 function startDay(d){
   if(!D[d]) return;
-  if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); renderHome(); return; }
-  const st=reviewStats(Date.now());
-  if(checkLock(st)){ renderLockNotice(); return; }
-  if(!LEGACY_NAME){ renderGuide('onboard'); return; }   /* 이름이 없을 때만 시작 안내로 */
-  runExam(d, LEGACY_NAME);
+  if(!dayOpen(d)){ toast('Day '+(d-1)+' 4단계를 통과하면 열려요!'); renderHome(); return; }
+  const f=DF[d];
+  if(!f||!f.firstDone){
+    if(!LEGACY_NAME){ renderGuide('onboard'); return; }   /* 이름이 없을 때만 시작 안내로 */
+    runExam(d, LEGACY_NAME); return;
+  }
+  const sg=f.stage|0;
+  if(sg>=7){ openCertModal(d); return; }                  /* 완전 정복: 카드 보기 (새 시험 없음) */
+  if(sg<1||sg>6){ if(!LEGACY_NAME){ renderGuide('onboard'); return; } runExam(d, LEGACY_NAME); return; }
+  if((Number(f.dueAt)||0)>Date.now()){ renderDayNotice(d); return; }   /* 대기 중 → 남은 시간 안내 */
+  runStage(d);                                            /* 열렸으면 바로 복습 시작 */
+}
+function startDueReview(){
+  const st=flowStats(Date.now());
+  if(!st.due.length){ toast('지금 복습할 단계가 없어요.'); return; }
+  startDay(st.due[0]);
 }
 
 /* ---------- 시험 안내 (최초 1회 시작 안내 · 홈 아래 '시험 안내 · 이름 변경') ---------- */
@@ -1178,8 +1370,8 @@ function renderGuide(mode){
   });
   h+='<p class="nt">유형 1·2는 20개 단어를 매번 섞어 10개씩 나눠 냅니다. (합계 20문제 · 유형 3은 20문제)<br>'+
     '문제당 제한 시간은 <b>15초</b>(유형 3은 <b>30초</b>)이며, 시간이 지나면 오답 처리되어 다음 문제로 넘어갑니다.<br>'+
-    '틀리거나 시간 초과된 단어는 <b>복습 1단계</b>에 자동으로 등록돼요.<br>'+
-    '모든 문제를 풀고 <b>100점</b>을 받으면 수료증이 나옵니다.</p>'+
+    '첫 학습은 Day마다 <b>1번뿐</b> — 끝나면 점수 재시험 없이 <b>복습</b>만 해요.<br>'+
+    '1단계(틀린 것만) → 2단계(10분 후 전체 40개) → 3단계(1시간 후 틀린 것만) → 4단계(24시간 후 전체 40개·통과 시 <b>기본 카드</b>+다음 Day) → 5단계(3일 후 전체·<b>골드</b>) → 6단계(7일 후 전체·<b>다이아</b>)</p>'+
     '<label class="lb" for="nm">응시자 이름</label>'+
     '<input id="nm" placeholder="수료증에 표시할 이름" maxlength="20" autocomplete="off" enterkeyhint="done" value="'+esc(LEGACY_NAME)+'">'+
     '<p id="er" class="er" role="alert"></p>'+
@@ -1204,74 +1396,59 @@ function renderGuide(mode){
   }
 }
 
-/* ---------- 잠금 안내 ---------- */
-function renderLockNotice(){
-  view='lock'; EX=null; RS=null; clearTimer();
-  setNav(false); scrollTop();
-  const st=reviewStats(Date.now());
-  const ready=st.dueShort;
-  app.innerHTML='<button type="button" class="b back" id="bk">'+IC.back+' 전체 Day</button>'+
-    '<div class="card lockcard"><div class="lockbig">'+IC.lock+'</div>'+
-    '<h2>복습 먼저 해주세요</h2>'+
-    '<p>지금 바로 풀 수 있는 <b>단기 복습</b>이 <b>'+ready+'개</b> 열려 있어요.<br><b>0개</b>가 될 때까지 새 Day 시험은 잠겨요.</p>'+
-    '<button type="button" class="nx" id="rvFirst">'+IC.repeat+' 복습 먼저 하기'+(ready?' ('+ready+')':'')+'</button>'+
-    '<button type="button" class="b" id="bk2">'+IC.back+' 전체 Day로</button></div>';
-  const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
-  const bk2=$('#bk2'); if(bk2) bk2.onclick=()=>renderHome();
-  const rf=$('#rvFirst'); if(rf) rf.onclick=()=>startReview();
+/* ---------- 복습 탭 (Day 단위 6단계) ---------- */
+function stagePips(sg){
+  let s='<div class="stp6" aria-hidden="true">';
+  for(let i=1;i<=6;i++) s+='<i class="'+(i<sg?'done':(i===sg?'cur':''))+'">'+(i<sg?'✓':i)+'</i>';
+  return s+'</div>';
 }
-
-/* ---------- 복습 탭 ---------- */
 function renderReviewTab(keepScroll){
-  view='reviewTab'; EX=null; RS=null; clearTimer();
+  view='reviewTab'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
-  const st=reviewStats(now);
-  checkLock(st);
-  const b=st.byStage;
-  const tile=s=>{
-    const m=STAGES[s], d=b[s].due, w=b[s].wait;
-    const sub=d>0?(w>0?('대기 '+w+'개'):'바로 풀 수 있어요'):(w>0?('대기 '+w+'개'):'비어 있음');
-    return '<div class="tile'+(d>0?' open':'')+'"><div class="tl-name">'+m.name+' <span class="tl-wait">'+m.wait+'</span></div>'+
-      '<div class="tl-n">'+d+'<small>열림</small></div><div class="tl-s">'+sub+'</div></div>';
-  };
-  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div><h1>복습</h1><p class="s">2단 6단계 · 단기 4칸 필수 + 장기 2칸 선택</p></div></div>';
+  const st=flowStats(now);
+  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div><h1>복습</h1><p class="s">Day 단위 6단계 · 1·3단계는 틀린 것만, 2·4·5·6단계는 전체 40개</p></div></div>';
   h+=summaryCard(st);
-  if(st.total===0){
-    h+='<p class="empty">아직 복습 단어가 없어요. Day 시험에서 <b>틀리거나 시간 초과된 단어</b>가 자동으로 <b>1단계(바로)</b>에 등록돼요.</p>';
+  const list=[]; for(let d=1;d<=25;d++){ const f=DF[d]; if(f&&f.firstDone&&(f.stage|0)>=1&&(f.stage|0)<=6) list.push(d); }
+  if(!list.length){
+    h+='<p class="empty">아직 진행 중인 Day가 없어요. 홈에서 <b>Day</b>를 눌러 첫 학습(40문제)을 시작하면 <b>1단계(틀린 것만)</b> 복습이 열려요.</p>';
+  } else {
+    h+='<section class="tier" aria-label="진행 중인 Day 복습"><div class="tierhd"><span class="chip is-short">진행 중</span><h2>진행 중인 Day</h2></div><div class="dlist">';
+    list.forEach(d=>{
+      const f=DF[d], sg=f.stage|0, m=DSTAGES[sg], due=(Number(f.dueAt)||0)<=now;
+      h+='<div class="drow'+(due?' due':'')+'" data-row="'+d+'">'+
+        '<div class="drhd"><b class="drday">Day '+d+'</b><span class="drstage">'+esc(m.title)+'</span>'+(due?'<span class="drdue">지금 도전</span>':'')+'</div>'+
+        stagePips(sg)+
+        '<p class="drwhat">'+esc(m.what)+'</p>'+
+        (due
+          ? '<button type="button" class="nx drgo" data-go="'+d+'">'+IC.repeat+' '+sg+'단계 복습 시작</button>'
+          : '<p class="drwait">'+esc(m.title)+'까지 <b class="cdv" data-cd="'+f.dueAt+'">'+esc(cdText((Number(f.dueAt)||0)-now))+'</b> 남았어요</p>')+
+        '<p class="drgoal">'+esc(m.goal)+'</p>'+
+      '</div>';
+    });
+    h+='</div></section>';
   }
-  h+='<div class="tiers">'+
-    '<section class="tier" aria-label="단기 기억 복습 4단계">'+
-      '<div class="tierhd"><span class="chip is-short">필수 · 단기</span><h2>단기 기억 4단계</h2></div>'+
-      '<p class="tiersub">24시간 통과 → <b>완료 단어</b>로 등록</p>'+
-      '<div class="tgrid">'+[1,2,3,4].map(tile).join('')+'</div>'+
-      '<p class="tfoot">열린 단기 복습이 10개 이상이면 새 Day 시험이 잠겨요.</p>'+
-    '</section>'+
-    '<section class="tier" aria-label="장기 기억 복습 2단계">'+
-      '<div class="tierhd"><span class="chip is-long">선택 · 장기</span><h2>장기 기억 2단계</h2></div>'+
-      '<p class="tiersub">원할 때만 골라 풀어요 · 밀려도 Day 시험은 잠기지 않아요</p>'+
-      '<div class="tgrid">'+[5,6].map(tile).join('')+'</div>'+
-      '<p class="tfoot">6단계 통과 → <b>완전 정복</b></p>'+
-    '</section>'+
-    '<section class="tier">'+
-      '<div class="tierhd"><h2>복습 흐름</h2></div>'+
-      '<p class="flowline">1단계 바로 → 2단계 10분 후 → 3단계 1시간 후 → 4단계 24시간 후 → <b>완료 단어</b></p>'+
-      '<p class="flowline">5단계 3일 후 → 6단계 7일 후 → <b>완전 정복</b></p>'+
-    '</section>'+
-  '</div>';
+  h+='<section class="tier" aria-label="Day 복습 6단계 안내"><div class="tierhd"><span class="chip is-long">복습 6단계</span><h2>단계 한눈에</h2></div><ol class="stguide">'+
+    [1,2,3,4,5,6].map(n=>{ const m=DSTAGES[n]; return '<li><b>'+esc(m.title)+'</b><span>'+esc(m.what)+' '+esc(m.goal)+'</span></li>'; }).join('')+
+  '</ol><p class="tfoot">2·4·5·6단계는 전체 40문제예요. 4·5·6단계에서 틀리면 등급은 그대로이고 <b>언제든 즉시 다시 도전</b>할 수 있어요.</p></section>';
   app.innerHTML=h;
   setNav(true,'review');
   if(!keepScroll) scrollTop();
-  const go=$('#rvGo'); if(go) go.onclick=()=>startReview();
+  const go=$('#rvGo'); if(go) go.onclick=()=>startDueReview();
+  app.querySelectorAll('[data-go]').forEach(b=>{ b.onclick=()=>{ const d=+b.dataset.go; startDay(d); }; });
   DUE_SIG=dueSignature();
 }
 
 /* ---------- Day 시험 진행 ---------- */
+function examMeta(E){ return E.kind==='first'?esc(E.nm):esc(DSTAGES[E.stage|0].short); }
+/* 첫 학습(40문제) — Day마다 1회뿐! 이미 firstDone 이면 새 시험을 열지 않고 현재 단계로 보낸다 */
 function runExam(d,nm){
-  if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); renderHome(); return; }
+  if(!dayOpen(d)){ toast('Day '+(d-1)+' 4단계를 통과하면 열려요!'); renderHome(); return; }
+  const f0=DF[d];
+  if(f0&&f0.firstDone){ startDay(d); return; }
   try{ localStorage.setItem('v500n',nm); }catch(e){} LEGACY_NAME=nm;
   clearTimer(); RS=null;
   const q=buildExam(d);
-  EX={d:d,nm:nm,q:q,i:0,cur:-1,pick:new Array(q.length).fill(null),timed:new Array(q.length).fill(false),locked:false,token:null,introToken:null};
+  EX={d:d,nm:nm,kind:'first',stage:0,grouped:true,q:q,i:0,cur:-1,pick:new Array(q.length).fill(null),timed:new Array(q.length).fill(false),locked:false,token:null,introToken:null};
   view='exam'; setNav(false); scrollTop();
   showExam();
 }
@@ -1279,11 +1456,11 @@ function showExam(){
   const E=EX; if(!E) return;
   if(E.i>=E.q.length){ finishExam(); return; }
   const z=E.q[E.i];
-  if(z.k!==E.cur){
+  if(E.grouped && z.k!==E.cur){
     E.cur=z.k; E.token=null; E.locked=false; clearTimer();
     const n=E.q.filter(x=>x.k===E.cur).length;
     const introTok={}; E.introToken=introTok;
-    app.innerHTML='<p class="s">Day '+E.d+' · '+esc(E.nm)+'</p>'+
+    app.innerHTML='<p class="s">Day '+E.d+' · '+examMeta(E)+'</p>'+
       '<div class="cert typeintro"><p class="s">'+(E.cur+1)+' / '+TY.length+'</p><h1>유형 '+(E.cur+1)+'</h1><h2>'+esc(TY[E.cur][0])+'</h2><p>'+esc(TY[E.cur][1])+'</p><p class="s">총 '+n+'문제 · 문제당 '+(E.cur===2?30:15)+'초</p></div>'+
       '<button type="button" class="nx" id="gs">시작하기</button>';
     const gs=$('#gs');
@@ -1295,7 +1472,7 @@ function showExam(){
 function drawExam(){
   const E=EX; if(!E) return;
   const z=E.q[E.i], k=z.k;
-  const grp=E.q.filter(x=>x.k===k), pos=grp.indexOf(z);
+  const grp=E.grouped?E.q.filter(x=>x.k===k):E.q, pos=E.grouped?grp.indexOf(z):E.i;
   const T=(k===2?30:15);
   const myI=E.i, token={};
   E.token=token; E.introToken=null; E.locked=false;
@@ -1304,12 +1481,12 @@ function drawExam(){
   z.o.forEach((o,j)=>{
     optHtml+='<div class="orow"><button type="button" class="o'+(E.pick[myI]===j?' sel':'')+'" data-j="'+j+'"><b>'+L[j]+'</b>'+esc(o)+'</button>'+(k!==0?sp(o):'')+'</div>';
   });
-  app.innerHTML='<div class="top"><span class="s">Day '+E.d+' · '+esc(E.nm)+'</span><span class="topr"><b>'+(pos+1)+' / '+grp.length+'</b>'+(k===0?sp(z.t):'')+'</span></div>'+
+  app.innerHTML='<div class="top"><span class="s">Day '+E.d+' · '+examMeta(E)+'</span><span class="topr"><b>'+(pos+1)+' / '+grp.length+'</b>'+(k===0?sp(z.t):'')+'</span></div>'+
     '<div class="pb"><i style="width:'+Math.round(pos/grp.length*100)+'%"></i></div>'+
     '<div class="tmr" id="tmr">'+IC.clock+'<span id="sec">'+T+'초</span><div class="tb"><i id="tbar"></i></div></div>'+
     '<p class="q">'+QL[k]+'</p>'+
     '<div class="qt'+(k===2?' sn':'')+'">'+esc(z.t)+'</div>'+
-    (z.h?('<button type="button" class="hb" id="hb" aria-expanded="false">'+IC.bulb+' <span>힌트 보기 (직독해석)</span></button><div class="hn" id="hn" hidden>'+esc(z.h)+'</div>'):'')+
+    (z.h?('<button type="button" class="hb" id="hb" aria-expanded="false">'+IC.bulb+' <span>힌트 보기 ('+esc(z.hLabel||'직독해석')+')</span></button><div class="hn" id="hn" hidden>'+esc(z.h)+'</div>'):'')+
     optHtml+
     '<button type="button" class="nx" id="go"'+(E.pick[myI]==null?' disabled':'')+'>'+(myI+1<E.q.length?'다음 문제':'제출하기')+'</button>';
   const opts=app.querySelectorAll('.o');
@@ -1328,7 +1505,7 @@ function drawExam(){
     const n=$('#hn'); if(!n) return;
     const hid=!n.hidden; n.hidden=hid;
     hb.setAttribute('aria-expanded',String(!n.hidden));
-    const lb=hb.querySelector('span'); if(lb) lb.textContent=hid?'힌트 보기 (직독해석)':'힌트 숨기기';
+    const lb=hb.querySelector('span'); if(lb) lb.textContent=hid?('힌트 보기 ('+esc(z.hLabel||'직독해석')+')'):'힌트 숨기기';
   };
   startTimer(T,()=>{ if(EX!==E||E.token!==token) return; E.timed[myI]=true; examNext(token); });
   if(k===0) say(z.t);
@@ -1349,62 +1526,8 @@ function finishExam(){
   const wrIdx=[];
   q.forEach((z,j)=>{ if(timed[j]||pick[j]==null||z.o[pick[j]]!==z.a) wrIdx.push(j); });
   const correct=q.length-wrIdx.length;
-  const sc=Math.floor(correct/q.length*100);
-  const prevScore=S[E.d];
-  const wasDone=prevScore===100;   /* 이미 수료한 Day를 다시 본 경우 */
-  const firstTry=(prevScore===undefined||prevScore===null)&&dayReviewWords(E.d).length===0;
-  S[E.d]=Math.max(S[E.d]||0,sc); saveS();
-
-  /* 틀린 단어·시간 초과 단어 → 복습 1단계(즉시) 자동 등록
-     (이미 장기 단계 stage>=5인 단어는 addToReview가 건드리지 않고 그대로 유지) */
-  const now=Date.now();
-  const keys={}, keepKeys={};
-  wrIdx.forEach(j=>{ const z=q[j]; const kk=wordKey(E.d,D[E.d].w[z.wi][0]); if(addToReview(E.d,z.wi,now)) keys[kk]=1; else keepKeys[kk]=1; });
-  const uniq=Object.keys(keys).length;
-  const kept=Object.keys(keepKeys).length;
-  if(uniq||kept) saveReview();
-
-  /* 경로 A: 첫 시험에서 오답 0개(40/40) → 골드 띠 + 20단어 모두 장기 3일 칸(5단계)으로 바로 이동 (단기 1~4 생략) */
-  if(!wrIdx.length && firstTry){
-    moveDayToLong(E.d,now);
-    saveReview();
-  }
-  evalTiers(true);
-
-  if(!wrIdx.length){ renderCert(E.d,E.nm); return; }
-
-  view='result'; setNav(false); scrollTop();
-  const st=reviewStats(Date.now());
-  const resLine=wasDone
-    ? '<p class="s">이미 수료한 Day입니다 · 기존 수료증과 등급은 그대로 유지됩니다.</p>'
-    : '<p class="s">100점이어야 수료증이 나옵니다. 다시 도전해 보세요!</p>';
-  let rvNote;
-  if(uniq&&kept) rvNote='틀리거나 시간 초과된 <b>'+uniq+'개 단어</b>를 <b>복습 1단계</b>에 등록했어요. 이미 장기 복습 중인 <b>'+kept+'개 단어</b>는 단계를 그대로 유지해요.';
-  else if(uniq) rvNote='틀리거나 시간 초과된 <b>'+uniq+'개 단어</b>를 <b>복습 1단계</b>에 등록했어요. 지금 바로 복습할 수 있어요.';
-  else rvNote='틀린 단어는 모두 이미 장기 복습 단계(3일·7일)라 <b>복습 단계와 등급을 그대로 유지</b>해요.';
-  let h='<h2>'+esc(E.nm)+'님의 결과</h2>'+
-    '<div class="card"><div class="sc">'+sc+'점</div><p>'+q.length+'문제 중 '+correct+'개 정답입니다.</p><div class="pb"><i style="width:'+sc+'%"></i></div>'+resLine+'</div>'+
-    '<p class="nt">'+rvNote+'</p>'+
-    (st.dueAll?('<button type="button" class="nx" id="goRv">'+IC.repeat+' 지금 복습하기 ('+st.dueAll+')</button>'):'')+
-    '<h2 class="res-h">복습이 필요한 문제</h2>';
-  TY.forEach((t,k)=>{
-    const g=wrIdx.filter(j=>q[j].k===k);
-    if(!g.length) return;
-    h+='<h3 class="gh">유형 '+(k+1)+'. '+esc(t[0])+' <small>('+g.length+'문제)</small></h3>';
-    g.forEach(j=>{
-      const z=q[j];
-      const body=(k===2?esc(z.t).replace('___','<b>'+esc(z.a)+'</b>'):esc(z.t)+' → <b>'+esc(z.a)+'</b>');
-      const tag=timed[j]?'<span class="tag">시간 초과</span>':'';
-      const note=z.note?('<span class="wrnote">'+esc(z.note)+'</span>'):'';
-      h+='<div class="wr"><span>'+body+tag+note+'</span>'+sp(k===0?z.t:z.a)+'</div>';
-    });
-  });
-  h+='<button type="button" class="nx2" id="rt">처음부터 다시 도전</button>'+
-    '<button type="button" class="b" id="bk">'+IC.back+' 전체 Day</button>';
-  app.innerHTML=h;
-  const goRv=$('#goRv'); if(goRv) goRv.onclick=()=>startReview();
-  const rt=$('#rt'); if(rt) rt.onclick=()=>startDay(E.d);
-  const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
+  if(E.kind==='first') finishFirst(E, wrIdx, correct);
+  else finishStage(E, wrIdx, correct);
 }
 
 /* ---------- 수료증 화면 (v3: 다크 트로피 카드) ---------- */
@@ -1743,14 +1866,14 @@ async function saveCertPng(d,rec,btn){
 
 /* ---------- 수집 도감 탭 (1~25 다크 트로피 카드) ---------- */
 function dexCard(d,sfx){
-  const t=tierOf(d), T=TIERS[t], dd=DAYS[d], done=S[d]===100;
+  const t=tierOf(d), T=TIERS[t], dd=DAYS[d], done=hasCard(d);
   const st=tierVars(d);
   if(!done){
     return '<button type="button" class="dcard lock" data-day="'+d+'" style="'+st+'" aria-label="Day '+d+' 잠겨 있어요">'+
       '<span class="dc-top"><i>DAY '+d+'</i></span>'+
       '<span class="dc-q">'+IC.qmark+'</span>'+
       '<span class="dc-locktxt">잠겨 있어요</span>'+
-      '<span class="dc-lockhint">'+(dayOpen(d)?'100점 수료하면 열려요':('Day '+(d-1)+' 완료하면 열려요'))+'</span>'+
+      '<span class="dc-lockhint">'+(dayOpen(d)?'4단계 40/40 통과하면 열려요':('Day '+(d-1)+' 4단계 통과하면 열려요'))+'</span>'+
     '</button>';
   }
   const r=certRec(d), dt=dateDisp(r.dt);
@@ -1767,34 +1890,33 @@ function dexCard(d,sfx){
   '</button>';
 }
 function renderDexTab(){
-  view='dex'; EX=null; RS=null; clearTimer();
-  evalTiers(false);
+  view='dex'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const got=countGot();
-  let goldN=0, diaN=0; for(let d=1;d<=25;d++){ if(S[d]===100){ const ct=certTier(d); if(ct==='diamond') diaN++; else if(ct==='gold') goldN++; } }
-  let next=0; for(let d=1;d<=25;d++){ if(S[d]!==100){ next=d; break; } }
+  let goldN=0, diaN=0; for(let d=1;d<=25;d++){ if(hasCard(d)){ const ct=certTier(d); if(ct==='diamond') diaN++; else if(ct==='gold') goldN++; } }
+  let next=0; for(let d=1;d<=25;d++){ if(!hasCard(d)){ next=d; break; } }
   scrollTop();
   let h='<div class="vault">';
   h+='<div class="vhd"><div class="vhemb">'+IC.crest+'</div><div><h1>수집 도감</h1><p class="vsub">법모영 <i>|</i> TRUE GROWTH LAB</p></div><div class="vcount"><b>'+got+'</b><span>/25</span><em>수집</em></div></div>';
   h+='<div class="vhero"><div class="vsegs">';
-  for(let t=1;t<=5;t++){ h+='<div class="vseg">'; for(let i=0;i<5;i++){ const d=(t-1)*5+i+1; h+='<i class="'+(S[d]===100?'on':'')+'" style="--g:'+DAYS[d].glow+'"></i>'; } h+='</div>'; }
+  for(let t=1;t<=5;t++){ h+='<div class="vseg">'; for(let i=0;i<5;i++){ const d=(t-1)*5+i+1; h+='<i class="'+(hasCard(d)?'on':'')+'" style="--g:'+DAYS[d].glow+'"></i>'; } h+='</div>'; }
   h+='</div><div class="vheroline"><span>'+got+' / 25 수집 · <b class="vgold">골드 '+goldN+'</b> · <b class="vdia">다이아 '+diaN+'</b></span>'+(next?('<span class="vnext">다음 카드 · DAY '+next+' '+esc(DAYS[next].g)+'</span>'):'<span class="vnext">25장 모두 수집 완료!</span>')+'</div></div>';
   h+='<div class="dgrid">';
   for(let t=1;t<=5;t++){
-    const T=TIERS[t]; let cnt=0; for(let d=(t-1)*5+1; d<=t*5; d++) if(S[d]===100) cnt++;
+    const T=TIERS[t]; let cnt=0; for(let d=(t-1)*5+1; d<=t*5; d++) if(hasCard(d)) cnt++;
     h+='<div class="tdiv" style="--g:'+T.mid+';--gl:'+T.light+'"><span class="tdot"></span><b>TIER '+t+'</b><span class="tname">'+esc(T.name)+'</span><span class="tstars">'+starRow(T.stars)+'</span><i>'+cnt+'/5</i></div>';
     for(let d=(t-1)*5+1; d<=t*5; d++) h+=dexCard(d,'c');
   }
   h+='</div>';
-  h+='<p class="vfoot">Day 시험에서 100점을 받으면 카드가 열려요. 카드를 누르면 수료증 카드와 PNG 저장 버튼이 나와요.</p>';
+  h+='<p class="vfoot">Day 첫 학습 뒤 4단계(전체 40개)를 40/40으로 통과하면 기본 카드가 열려요. 5단계(3일 후) → 골드, 6단계(7일 후) → 다이아로 진화해요. 카드를 누르면 수료증 카드와 PNG 저장 버튼이 나와요.</p>';
   h+='</div>';
   app.innerHTML=h;
   setNav(true,'dex');
   app.querySelectorAll('.dcard').forEach(b=>{
     b.onclick=()=>{
       const d=+b.dataset.day;
-      if(S[d]===100){ openCertModal(d); }
-      else if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); }
-      else { toast('Day '+d+'는 100점 수료하면 열려요.'); }
+      if(hasCard(d)){ openCertModal(d); }
+      else if(!dayOpen(d)){ toast('Day '+(d-1)+' 4단계를 통과하면 열려요!'); }
+      else { toast('Day '+d+'는 4단계(전체 40개)를 40/40 통과하면 열려요.'); }
     };
   });
 }
@@ -1816,136 +1938,211 @@ function openCertModal(d){
   const ms=$('#mSave'); if(ms) ms.onclick=()=>saveCertPng(d,rec,ms);
 }
 
-/* ---------- 복습 세션 ---------- */
-function startReview(){
-  clearTimer();
-  const now=Date.now();
-  const list=sh(dueList(now)).sort((a,b)=>a.r.stage-b.r.stage);
-  if(!list.length){ toast('지금 복습할 단어가 없어요.'); return; }
-  const base=sh([0,1,2]);
-  const q=list.map((it,i)=>makeQ(it.r.day,it.r.idx,base[i%3],'review'));
-  q.forEach((qq,i)=>{ qq.stage=list[i].r.stage; qq.key=list[i].key; });
-  RS={q:q,i:0,token:null,answered:false,ok:0,no:0,fbTimer:null};
-  view='review'; setNav(false); scrollTop();
-  drawReview();
+/* ---------- Day 단위 복습 세션 (1·3단계 틀린 것만 / 2·4·5·6단계 전체 40개) ---------- */
+function wrongWordIdsOf(E, wrIdx){
+  const seen={}, out=[];
+  wrIdx.forEach(j=>{ const wi=+E.q[j].wi; if(!seen[wi]){ seen[wi]=1; out.push(wi); } });
+  out.sort((a,b)=>a-b);
+  return out;
 }
-function drawReview(){
-  const R=RS; if(!R) return;
-  const z=R.q[R.i], myI=R.i, token={};
-  R.token=token; R.answered=false;
-  const T=(z.k===2?30:15);
-  const meta=STAGES[z.stage];
-  clearTimer();
-  let optHtml='';
-  z.o.forEach((o,j)=>{
-    optHtml+='<div class="orow"><button type="button" class="o" data-j="'+j+'"><b>'+L[j]+'</b>'+esc(o)+'</button>'+(z.k!==0?sp(o):'')+'</div>';
+function buildWrongSet(d, ids){
+  const W=D[d]&&D[d].w; if(!W) return [];
+  const tl=sh([0,1,2]); const out=[]; let n=0;
+  sh((ids||[]).filter(wi=>W[wi])).forEach(wi=>{
+    const q=makeQ(d,wi,tl[n%3],'review'); n++;
+    if(q) out.push(q);
   });
-  app.innerHTML='<div class="top"><span class="s"><b class="srcd" id="rvDay">Day '+z.day+'</b> 복습 · '+(meta.tier==='short'?'단기 필수':'장기 선택')+' · <b class="stg '+(meta.tier==='short'?'ts':'tl')+'">'+meta.name+' '+meta.wait+'</b></span><span class="topr"><b>'+(myI+1)+' / '+R.q.length+'</b>'+(z.k===0?sp(z.t):'')+'</span></div>'+
-    '<div class="pb"><i style="width:'+Math.round(myI/R.q.length*100)+'%"></i></div>'+
-    '<div class="tmr" id="tmr">'+IC.clock+'<span id="sec">'+T+'초</span><div class="tb"><i id="tbar"></i></div></div>'+
-    '<p class="q">'+RQL[z.k]+'</p>'+
-    '<div class="qt'+(z.k===2?' sn':'')+'">'+esc(z.t)+'</div>'+
-    '<button type="button" class="hb" id="hb" aria-expanded="false">'+IC.bulb+' <span>힌트 보기 ('+esc(z.hLabel)+')</span></button>'+
-    '<div class="hn" id="hn" hidden>'+esc(z.h)+'</div>'+
-    optHtml+
-    '<div id="fb" class="fb" hidden></div>'+
-    '<div class="rfoot"><button type="button" class="b" id="quitRv">'+IC.back+' 복습 그만하기</button></div>';
-  app.querySelectorAll('.o').forEach(b=>{
-    b.onclick=()=>{ if(RS!==R||R.token!==token||R.answered) return; answerReview(+b.dataset.j,false,token); };
-  });
-  const hb=$('#hb');
-  if(hb) hb.onclick=()=>{
-    const n=$('#hn'); if(!n) return;
-    const hid=!n.hidden; n.hidden=hid;
-    hb.setAttribute('aria-expanded',String(!n.hidden));
-    const lb=hb.querySelector('span'); if(lb) lb.textContent=hid?'힌트 보기':'힌트 숨기기';
-  };
-  const qb=$('#quitRv');
-  if(qb) qb.onclick=()=>{
-    if(RS!==R) return;
-    clearTimer(); clearTimeout(R.fbTimer); RS=null;
-    toast('복습을 멈췄어요. 푼 문제는 저장됐어요.');
-    renderReviewTab();
-  };
-  startTimer(T,()=>{ if(RS!==R||R.token!==token||R.answered) return; answerReview(-1,true,token); });
-  if(z.k===0) say(z.t);
+  return out;
 }
-function answerReview(j,timeout,token){
-  const R=RS; if(!R||R.token!==token||R.answered) return;
-  const z=R.q[R.i];
-  const ok=(!timeout&&j>=0&&z.o[j]===z.a);
-  R.answered=true; clearTimer();
-  const now=Date.now();
-  const rec=RV.w[z.key];
-  if(rec){ if(ok) passReview(rec,now); else failReview(rec,now); saveReview(); }
-  const tEvents=evalTiers(false);
-  if(tEvents.length) notifyTierEvents(tEvents);
-  if(ok) R.ok++; else R.no++;
-  const btns=Array.prototype.slice.call(app.querySelectorAll('.o'));
-  btns.forEach(b=>{
-    const jj=+b.dataset.j;
-    b.disabled=true;
-    if(z.o[jj]===z.a) b.classList.add('ok');
-    else if(jj===j) b.classList.add('no');
-  });
-  /* 피드백 문구 */
-  let msg;
-  if(ok){
-    if(rec&&rec.stage===MASTER) msg='완전 정복! 7일 후 복습까지 통과했어요';
-    else if(z.stage===4) msg='완료 단어 등록! 5단계(3일 후) 선택 복습으로 이어져요';
-    else if(z.stage===6) msg='완전 정복! 7일 후 복습까지 통과했어요';
-    else if(z.stage===5) msg='승급! 6단계 · 7일 후 복습으로';
-    else { const nm2=STAGES[z.stage+1]; msg='승급! '+nm2.name+' · '+nm2.wait+' 복습으로'; }
-  } else {
-    msg=timeout?'시간 초과 · 1단계(바로)로 돌아갔어요':'오답 · 1단계(바로)로 돌아갔어요';
+function runStage(d){
+  const f=DF[d]; if(!f||!f.firstDone||(f.stage|0)<1||(f.stage|0)>6){ startDay(d); return; }
+  if((Number(f.dueAt)||0)>Date.now()){ renderDayNotice(d); return; }
+  if(!LEGACY_NAME){ renderGuide('onboard'); return; }
+  const sg=f.stage|0, m=DSTAGES[sg];
+  clearTimer(); RS=null;
+  const q=(m.kind==='wrong')?buildWrongSet(d,f.wrongIds||[]):buildExam(d);
+  if(!q.length){ passStageNoQ(d, sg); return; }   /* 틀린 단어 목록이 비어 있으면 바로 통과 처리 */
+  EX={d:d,nm:LEGACY_NAME,kind:'stage',stage:sg,grouped:(m.kind!=='wrong'),q:q,i:0,cur:-1,pick:new Array(q.length).fill(null),timed:new Array(q.length).fill(false),locked:false,token:null,introToken:null};
+  view='exam'; setNav(false); scrollTop();
+  showExam();
+}
+function passStageNoQ(d, sg){
+  const now=Date.now(), f=ensureDF(d);
+  if(sg===1){ f.stage=2; f.dueAt=now+DSTAGES[2].waitMs; f.wrongIds=[]; }
+  else if(sg===3){ f.stage=4; f.dueAt=now+DSTAGES[4].waitMs; f.wrongIds=[]; }
+  saveDF();
+  toast('Day '+d+' '+sg+'단계 통과!');
+  renderHome();
+}
+/* 첫 학습(1회) 결과 → 1단계(틀린 것만) 또는 2단계(10분 후 전체·100점도 2·4단계 필수!) */
+function finishFirst(E, wrIdx, correct){
+  const d=E.d, now=Date.now(), total=E.q.length, sc=Math.floor(correct/total*100);
+  const f=ensureDF(d);
+  f.firstDone=true; f.firstScore=sc; f.tries=(f.tries||0)+1; f.wrongIds=wrongWordIdsOf(E,wrIdx);
+  if(f.wrongIds.length){ f.stage=1; f.dueAt=now; }
+  else { f.stage=2; f.dueAt=now+DSTAGES[2].waitMs; f.wrongIds=[]; }
+  saveDF();
+  S[d]=Math.max(Number(S[d])||0, sc); saveS();
+  renderResult(E, wrIdx, correct, f.stage===1?'first':'first100');
+}
+/* 1~6단계 복습 결과 → 다음 단계·카드(기본/골드/다이아) */
+function finishStage(E, wrIdx, correct){
+  const d=E.d, sg=E.stage|0, now=Date.now();
+  const f=ensureDF(d);
+  f.tries=(f.tries||0)+1;
+  const ids=wrongWordIdsOf(E, wrIdx);
+  if(sg===1||sg===3){
+    if(ids.length){ f.stage=sg; f.dueAt=now; f.wrongIds=ids; saveDF(); renderResult(E, wrIdx, correct, 'fail'); return; }
+    if(sg===1){ f.stage=2; f.dueAt=now+DSTAGES[2].waitMs; }
+    else { f.stage=4; f.dueAt=now+DSTAGES[4].waitMs; }
+    f.wrongIds=[]; saveDF();
+    renderResult(E, wrIdx, correct, 'pass'); return;
   }
-  if(ok && tEvents){ const ev=tEvents.filter(e=>e.d===z.day)[0]; if(ev) msg+=(ev.to==='diamond'?' · 수료증이 다이아 띠로 진화!':' · 수료증이 골드 띠로 진화!'); }
-  const label=ok?'정답':(timeout?'시간 초과':'오답');
-  const fb=$('#fb');
-  if(fb){
-    fb.className='fb '+(ok?'is-ok':'is-no');
-    fb.hidden=false;
-    fb.innerHTML='<div class="fbhd"><b>'+label+'</b><span class="srcd">Day '+z.day+'</span><span>'+esc(msg)+'</span></div>'+
-      '<div class="fbans"><b>'+esc(z.word)+'</b><span>'+esc(z.meaning)+'</span></div>'+
-      '<div class="fbmore">'+esc(z.exFill)+'</div>'+
-      (z.note?'<div class="fbnote">'+esc(z.note)+'</div>':'')+
-      '<div class="fbbar"><i></i></div>'+
-      '<p class="fbtip">3초 뒤 다음 문제로 넘어가요</p>';
-    try{ fb.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){}
+  if(sg===2){
+    if(ids.length){ f.stage=3; f.dueAt=now+DSTAGES[3].waitMs; f.wrongIds=ids; saveDF(); renderResult(E, wrIdx, correct, 'to3'); return; }
+    f.stage=4; f.dueAt=now+DSTAGES[4].waitMs; f.wrongIds=[]; saveDF();
+    renderResult(E, wrIdx, correct, 'skip3'); return;
   }
-  try{ say(z.word); }catch(e){}
-  R.fbTimer=setTimeout(()=>{ if(RS===R&&R.token===token) reviewNext(token); },3000);
+  /* 4·5·6단계: 40/40 통과해야 카드 — 틀리면 같은 단계에서 언제든 즉시 다시 도전 */
+  if(ids.length){ f.stage=sg; f.dueAt=now; f.wrongIds=[]; saveDF(); renderResult(E, wrIdx, correct, 'cardfail'); return; }
+  f.wrongIds=[];
+  if(sg===4){
+    raiseTier(d,'base'); setCertRec(d, E.nm);
+    f.stage=5; f.dueAt=now+DSTAGES[5].waitMs; saveDF();
+    renderCert(d, E.nm);
+    toast('🎉 Day '+d+' 기본 카드 획득!'+(d<25?(' Day '+(d+1)+' 열렸어요!'):''));
+  } else if(sg===5){
+    raiseTier(d,'gold'); setCertRec(d, E.nm);
+    f.stage=6; f.dueAt=now+DSTAGES[6].waitMs; saveDF();
+    renderCert(d, E.nm);
+    toast('🎉 Day '+d+' 골드 카드로 진화!');
+  } else if(sg===6){
+    raiseTier(d,'diamond'); setCertRec(d, E.nm);
+    f.stage=7; f.dueAt=0; f.wrongIds=[]; saveDF();
+    registerDiamondWords(d, now);
+    renderCert(d, E.nm);
+    toast('💎 Day '+d+' 다이아 카드 완성! 뒤집기 카드 20장 등록');
+  }
 }
-function reviewNext(token){
-  const R=RS; if(!R||R.token!==token) return;
-  clearTimeout(R.fbTimer); R.fbTimer=null; clearTimer();
-  R.i+=1; R.answered=false; R.token=null;
-  if(R.i>=R.q.length){ finishReview(); return; }
-  scrollTop();
-  drawReview();
-}
-function finishReview(){
-  const R=RS; if(!R) return;
-  clearTimer(); clearTimeout(R.fbTimer); R.fbTimer=null;
-  const now=Date.now();
-  const st=reviewStats(now);
-  const locked=checkLock(st);
-  view='reviewDone'; setNav(true,'review'); scrollTop();
-  let nextLine;
-  if(st.dueAll) nextLine='지금 열린 복습이 <b>'+st.dueAll+'개</b> 더 있어요.';
-  else if(st.next) nextLine='다음 복습은 <b>'+untilText(st.next.due-now)+' 뒤</b>('+STAGES[st.next.stage].name+' · '+STAGES[st.next.stage].wait+')에 열려요.';
-  else nextLine='아직 예정된 복습이 없어요.';
-  let h='<div class="card rvdone"><div class="rvicon">'+IC.check+'</div><h2>복습 완료!</h2>'+
-    '<p class="rvs"><b class="okc">'+R.ok+'</b>개 정답 · <b class="'+(R.no?'noc':'s')+'">'+R.no+'</b>개 오답</p>'+
-    '<p class="s">'+nextLine+'</p></div>'+
-    '<p class="s" style="text-align:center;margin:0 0 6px">완료 단어 '+st.done+'개 · 완전 정복 '+st.master+'개'+(locked?' · 단기 복습 10개 미만이 될 때까지 Day 잠금':'')+'</p>';
-  if(st.dueAll) h+='<button type="button" class="nx" id="rvMore">'+IC.repeat+' 계속 복습하기 ('+st.dueAll+')</button>';
-  h+='<button type="button" class="'+(st.dueAll?'nx2':'nx')+'" id="homeBtn">홈으로</button>';
+/* 결과 화면 (모드: first · first100 · pass · fail · to3 · skip3 · cardfail) */
+function renderResult(E, wrIdx, correct, mode){
+  LAST_RES={E:E, wrIdx:(wrIdx||[]).slice(), correct:correct, mode:mode};
+  const d=E.d, sg=E.stage|0, total=E.q.length, sc=Math.floor(correct/total*100), wrongN=total-correct;
+  const now=Date.now(), f=DF[d]||{}, m=(sg>=1&&sg<=6)?DSTAGES[sg]:null;
+  view='result'; setNav(false); scrollTop();
+  let title='Day '+d+' 결과', line='', retry=false;
+  if(mode==='first'){
+    title='Day '+d+' 첫 학습 결과';
+    line=wrongN+'개 단어를 틀렸어요. <b>1단계(틀린 것만)</b> 복습이 바로 열렸어요 — 틀린 단어만 다시 풀면 <b>2단계(전체 40개)</b>로 넘어가요.';
+    retry=true;
+  } else if(mode==='first100'){
+    title='Day '+d+' 첫 학습 100점!';
+    line='찍어서 맞힐 수 있으니 <b>100점도 예외 없이</b> 2·4단계 전체 복습을 통과해야 <b>기본 카드</b>가 나와요.<br>'+waitSentence(f,now);
+  } else if(mode==='pass' && sg===1){
+    title='Day '+d+' · 1단계 통과!';
+    line='틀린 단어를 모두 맞혔어요.<br>'+waitSentence(f,now);
+  } else if(mode==='fail' && sg===1){
+    title='Day '+d+' · 1단계 결과';
+    line='아직 '+wrongN+'개가 남았어요. <b>1단계(틀린 것만)</b>은 <b>언제든 바로 다시 도전</b>할 수 있어요.';
+    retry=true;
+  } else if(mode==='to3'){
+    title='Day '+d+' · 2단계 결과';
+    line='오답이 '+wrongN+'개 있어 <b>3단계(틀린 것만)</b>으로 이어져요.<br>'+waitSentence(f,now);
+  } else if(mode==='skip3'){
+    title='Day '+d+' · 2단계 40/40!';
+    line='3단계를 건너뛰고 <b>4단계(전체 40개)</b>로 이어져요.<br>'+waitSentence(f,now);
+  } else if(mode==='pass' && sg===3){
+    title='Day '+d+' · 3단계 통과!';
+    line='틀린 단어를 모두 맞혔어요.<br>'+waitSentence(f,now);
+  } else if(mode==='fail' && sg===3){
+    title='Day '+d+' · 3단계 결과';
+    line='아직 '+wrongN+'개가 남았어요. <b>3단계(틀린 것만)</b>은 <b>언제든 바로 다시 도전</b>할 수 있어요.';
+    retry=true;
+  } else if(mode==='cardfail'){
+    title='Day '+d+' · '+sg+'단계 결과';
+    if(sg===4) line='40/40을 맞혀야 <b>기본 카드</b>가 나와요. '+wrongN+'개 틀렸어요 — <b>4단계는 언제든 바로 다시 도전</b>할 수 있어요.';
+    else if(sg===5) line='40/40을 맞혀야 <b>골드 카드</b>로 진화해요. '+wrongN+'개 틀렸어요 — 기존 <b>기본 카드</b>는 그대로, <b>5단계에 언제든 바로 다시 도전</b>할 수 있어요.';
+    else line='40/40을 맞혀야 <b>다이아 카드</b>가 돼요. '+wrongN+'개 틀렸어요 — 기존 <b>골드 카드</b>는 그대로, <b>6단계에 언제든 바로 다시 도전</b>할 수 있어요.';
+    retry=true;
+  }
+  const wrongOnly=!!(m&&m.kind==='wrong');
+  const big=wrongOnly?(correct+'<small> / '+total+'</small>'):(sc+'점');
+  let h='<h2>'+esc(title)+'</h2>'+
+    '<div class="card"><div class="sc">'+big+'</div><p>'+total+'문제 중 '+correct+'개 정답입니다.</p><div class="pb"><i style="width:'+(total?Math.round(correct/total*100):0)+'%"></i></div>'+
+    '<p class="s">'+line+'</p></div>';
+  const nsg=f.stage|0;
+  const dueNext=!retry && nsg>=1 && nsg<=6 && (Number(f.dueAt)||0)<=now;
+  if(retry){
+    h+='<button type="button" class="nx" id="rt">'+IC.repeat+' '+(sg===0?'1단계 복습 시작':(sg+'단계 다시 도전'))+'</button>';
+  } else if(dueNext){
+    h+='<button type="button" class="nx" id="rt">'+IC.repeat+' '+nsg+'단계 복습 시작</button>';
+  }
+  h+='<button type="button" class="'+((retry||dueNext)?'nx2':'nx')+'" id="bk">'+IC.back+' 전체 Day</button>';
+  if(wrIdx.length){
+    h+='<h2 class="res-h">틀린 문제</h2>';
+    TY.forEach((t,k)=>{
+      const g=wrIdx.filter(j=>E.q[j].k===k);
+      if(!g.length) return;
+      h+='<h3 class="gh">유형 '+(k+1)+'. '+esc(t[0])+' <small>('+g.length+'문제)</small></h3>';
+      g.forEach(j=>{
+        const z=E.q[j];
+        const body=(z.k===2?esc(z.t).replace('___','<b>'+esc(z.a)+'</b>'):esc(z.t)+' → <b>'+esc(z.a)+'</b>');
+        const tag=(E.timed&&E.timed[j])?'<span class="tag">시간 초과</span>':'';
+        const note=z.note?('<span class="wrnote">'+esc(z.note)+'</span>'):'';
+        h+='<div class="wr"><span>'+body+tag+note+'</span>'+sp(z.k===0?z.t:z.a)+'</div>';
+      });
+    });
+  }
   app.innerHTML=h;
-  const rm=$('#rvMore'); if(rm) rm.onclick=()=>startReview();
-  const hb=$('#homeBtn'); if(hb) hb.onclick=()=>renderHome();
+  const rt=$('#rt'); if(rt) rt.onclick=()=>runStage(d);
+  const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
+  DUE_SIG=dueSignature();
 }
 
+/* ---------- Day 대기/완전 정복 안내 (첫 학습 뒤 재시험 없음 · 남은 시간 표시) ---------- */
+function renderDayNotice(d, keepScroll){
+  const f=DF[d]; if(!f||!f.firstDone){ renderHome(); return; }
+  NOTICE_DAY=d;
+  const now=Date.now(), sg=f.stage|0, m=DSTAGES[sg];
+  view='dayNotice'; EX=null; RS=null; clearTimer();
+  setNav(false);
+  let h='<button type="button" class="b back" id="bk">'+IC.back+' 전체 Day</button>';
+  if(sg>=7){
+    h+='<div class="card lockcard"><div class="lockbig">'+IC.check+'</div>'+
+      '<h2>Day '+d+' 완전 정복!</h2>'+
+      '<p>6단계(7일 후 전체 40개)까지 40/40으로 통과했어요.<br><b>다이아 카드</b>와 <b>뒤집기 카드 20장</b>을 모두 받았어요.</p>'+
+      '<button type="button" class="nx" id="viewCert">'+IC.gem+' 수료증 카드 보기</button>'+
+      '<button type="button" class="b" id="bk2">'+IC.back+' 전체 Day로</button></div>';
+    app.innerHTML=h;
+    const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
+    const bk2=$('#bk2'); if(bk2) bk2.onclick=()=>renderHome();
+    const vc=$('#viewCert'); if(vc) vc.onclick=()=>openCertModal(d);
+    DUE_SIG=dueSignature();
+    return;
+  }
+  if(!m){ renderHome(); return; }
+  const due=(Number(f.dueAt)||0)<=now, card=cardOf(d), ti=card?TIER_INFO[card]:null;
+  h+='<div class="card daycard">'+
+    '<p class="s">Day '+d+' · '+esc(m.title)+'</p>'+
+    '<h2>'+(due?'지금 도전할 수 있어요!':'아직 복습 시간이 아니에요')+'</h2>'+
+    stagePips(sg)+
+    (due
+      ? '<p class="dw">'+esc(m.what)+'<br>'+esc(m.goal)+'</p>'+
+        '<button type="button" class="nx" id="goStage">'+IC.repeat+' '+sg+'단계 복습 시작</button>'
+      : '<p class="dw" id="cdLine">'+waitSentence(f, now)+'</p>'+
+        '<p class="s">'+esc(m.what)+'<br>'+esc(m.goal)+'</p>')+
+    (card?('<p class="s dcardline">현재 카드: <b>'+esc(ti.badge)+'</b></p>'):'')+
+    '</div>';
+  if(card) h+='<button type="button" class="nx2" id="viewCert">'+IC.gem+' 수료증 카드 보기</button>';
+  h+='<button type="button" class="b back2" id="bk2">'+IC.back+' 전체 Day로</button>';
+  app.innerHTML=h;
+  if(!keepScroll) scrollTop();
+  const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
+  const bk2=$('#bk2'); if(bk2) bk2.onclick=()=>renderHome();
+  const vc=$('#viewCert'); if(vc) vc.onclick=()=>openCertModal(d);
+  const gs=$('#goStage'); if(gs) gs.onclick=()=>runStage(d);
+  DUE_SIG=dueSignature();
+}
 
 /* ---------- 시안 A · 다이아 단어 랜덤 뒤집기 카드 ----------
    6단계(7일)까지 모두 통과한 완전 정복 단어(v500_s2_review stage === 7) 전용 ·
@@ -2147,9 +2344,10 @@ window.addEventListener('resize',()=>{
 });
 
 /* ---------- 시작 ---------- */
-evalTiers(true);
+migrateFlow();   /* 기존 v500_s2_* 학생 기록 → 새 Day 흐름(v500_s2_dayflow)으로 이관 (등급 강등 없음) */
 if(LEGACY_NAME) renderHome(); else renderGuide('onboard');   /* 최초 1회만 시험 안내 + 이름 입력 */
 scheduleDuePoll();
+startCountdownTicker();
 </script>
 </body>
 </html>
