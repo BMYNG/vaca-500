@@ -125,6 +125,10 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:14px;border:1.5px so
 .nmrow input[hidden]{display:none}
 .nmrow .nmval{font-size:17px;font-weight:800;color:var(--ink);padding:13px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .nmrow .nmchg{background:none;border:0;color:var(--ac);font-weight:700;font-size:14px;padding:10px 4px;white-space:nowrap}
+/* 최초 1회 시작 안내 / 홈 아래 '시험 안내 · 이름 변경' 작은 링크 */
+.hguide{text-align:center;margin:18px 0 0}
+.hguide button{background:none;border:0;color:var(--sub);font-weight:600;font-size:13px;padding:10px 8px;text-decoration:underline;text-underline-offset:3px}
+.gdnote{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--sub)}
 /* 수료증 */
 .cert{text-align:center;border:3px solid var(--ac);border-radius:20px;background:var(--card);padding:28px 16px;margin:14px 0}
 .cert h1{font-size:28px;margin:2px 0}
@@ -520,6 +524,7 @@ body.flip-on #ft{display:none}
      - 점수 배지·이름·등급명·날짜는 선명한 HTML/Canvas 텍스트 레이어, 보석은 글자 없는 순수 벡터 SVG
      - 진행도는 새 시즌 키 v500_s2_scores(점수)·v500_s2_cert(수료 이름·날짜)·v500_s2_review(복습)에만 기록
    - 수료증 3단계 띠(v500_s2_tier): 기본 1단계(오답 후 재도전 100점) · 골드 4단계(첫 만점 또는 단기 4단계 완주) · 다이아 6단계(장기 3일·7일까지 완전 정복)
+   - 최초 1회 시작 안내(시험 안내 + 이름 입력) → 이후에는 안내 없이 바로 학습(Day 카드·재도전 바로 시험 시작), 홈 아래 '시험 안내 · 이름 변경'
    ===================================================================== */
 
 /* ---------- 데이터 (v1 원문 그대로) ---------- */
@@ -1127,10 +1132,12 @@ function renderHome(keepScroll){
     h+='<button type="button" class="d'+(v===100?' ok':'')+(on?'':' off')+(locked&&on?' lk':'')+'" data-day="'+d+'"'+dis+' aria-label="Day '+d+' '+(on?(v!=null?v+'점':'도전 가능'):'준비 중')+'">Day '+d+'<small>'+lb+'</small></button>';
   }
   h+='</div>';
+  h+='<p class="hguide"><button type="button" id="guideOpen">시험 안내 · 이름 변경</button></p>';
   app.innerHTML=h;
   setNav(true,'study');
   if(!keepScroll) scrollTop();
   const g=$('#rvGo'); if(g) g.onclick=()=>startReview();
+  const bgg=$('#guideOpen'); if(bgg) bgg.onclick=()=>renderGuide('edit');
   const rf=$('#rvFirst'); if(rf) rf.onclick=()=>startReview();
   const fg=$('#flipGo'); if(fg) fg.onclick=()=>startFlip('home');
   app.querySelectorAll('.d[data-day]').forEach(b=>{
@@ -1140,23 +1147,31 @@ function renderHome(keepScroll){
       if(b.dataset.seq){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); return; }
       if(b.disabled) return;
       if(!D[d]) return;
-      intro(d);
+      startDay(d);
     };
   });
   DUE_SIG=dueSignature();
 }
 
-/* ---------- Day 시험 안내 ---------- */
-function intro(d){
+/* ---------- Day 시험 바로 시작 (2026-12-31: 최초 1회 시작 안내·이름 입력 뒤에는 안내 없이 바로 시험) ---------- */
+function startDay(d){
   if(!D[d]) return;
   if(!dayOpen(d)){ toast('Day '+(d-1)+'을(를) 완료하면 열려요!'); renderHome(); return; }
   const st=reviewStats(Date.now());
   if(checkLock(st)){ renderLockNotice(); return; }
+  if(!LEGACY_NAME){ renderGuide('onboard'); return; }   /* 이름이 없을 때만 시작 안내로 */
+  runExam(d, LEGACY_NAME);
+}
+
+/* ---------- 시험 안내 (최초 1회 시작 안내 · 홈 아래 '시험 안내 · 이름 변경') ---------- */
+function renderGuide(mode){
+  mode=(mode==='edit')?'edit':'onboard';
   view='intro'; EX=null; RS=null; clearTimer();
   setNav(false); scrollTop();
-  let h='<button type="button" class="b back" id="bk">'+IC.back+' 전체 Day</button>'+
-    '<h2>Day '+d+' 시험 안내</h2>'+
-    '<p class="s">아래 '+TY.length+'가지 유형, 총 '+TOTAL_Q+'문제를 순서대로 풉니다. 음성 버튼을 누르면 영어 발음을 들을 수 있어요.</p>'+
+  let h='';
+  if(mode==='edit') h+='<button type="button" class="b back" id="bk">'+IC.back+' 전체 Day</button>';
+  h+='<h2>'+(mode==='edit'?'시험 안내 · 이름 변경':'필수 동사 500 시작 안내')+'</h2>'+
+    '<p class="s">아래 '+TY.length+'가지 유형 · 총 '+TOTAL_Q+'문제를 순서대로 풀어요.</p>'+
     '<div style="height:8px"></div>';
   TY.forEach((t,k)=>{
     h+='<div class="ty"><div class="ic">'+(k+1)+'</div><div><b>'+esc(t[0])+'</b> <small>'+t[2]+'문제</small><br><span class="s">'+esc(t[1])+'</span></div></div>';
@@ -1166,37 +1181,27 @@ function intro(d){
     '틀리거나 시간 초과된 단어는 <b>복습 1단계</b>에 자동으로 등록돼요.<br>'+
     '모든 문제를 풀고 <b>100점</b>을 받으면 수료증이 나옵니다.</p>'+
     '<label class="lb" for="nm">응시자 이름</label>'+
-    '<div class="nmrow" id="nmRow">'+
-      (LEGACY_NAME?'<b class="nmval" id="nmVal">'+esc(LEGACY_NAME)+'</b><button type="button" class="nmchg" id="nmChg">이름 변경</button>':'')+
-      '<input id="nm" placeholder="수료증에 표시할 이름" maxlength="20" autocomplete="off" enterkeyhint="done" value="'+esc(LEGACY_NAME)+'"'+(LEGACY_NAME?' hidden':'')+'>'+
-    '</div>'+
+    '<input id="nm" placeholder="수료증에 표시할 이름" maxlength="20" autocomplete="off" enterkeyhint="done" value="'+esc(LEGACY_NAME)+'">'+
     '<p id="er" class="er" role="alert"></p>'+
-    '<button type="button" class="nx" id="st">시험 시작하기</button>';
+    '<button type="button" class="nx" id="st">'+(mode==='edit'?'저장하고 홈으로':'시작하기')+'</button>'+
+    (mode==='edit'?'':'<p class="gdnote">이름은 홈 화면 맨 아래 <b>시험 안내 · 이름 변경</b>에서 언제든 바꿀 수 있어요.</p>');
   app.innerHTML=h;
   const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
-  const start=()=>{
-    const el=$('#nm'); const editing=!!(el&&!el.hidden);
-    const n=(editing?el.value:LEGACY_NAME).trim().slice(0,20);
-    if(!n){ const er=$('#er'); if(er) er.textContent='응시자 이름을 입력해 주세요.'; if(el){ el.hidden=false; el.focus(); } return; }
-    if(n!==LEGACY_NAME){ try{ localStorage.setItem('v500n',n); }catch(e){} LEGACY_NAME=n; syncCertNames(n); }
-    runExam(d,n);
+  const submit=()=>{
+    const el=$('#nm'); const n=(el?el.value:'').trim().slice(0,20);
+    if(!n){ const er=$('#er'); if(er) er.textContent='응시자 이름을 입력해 주세요.'; if(el) el.focus(); return; }
+    const prev=LEGACY_NAME;
+    if(n!==LEGACY_NAME){ try{ localStorage.setItem('v500n',n); }catch(e){} LEGACY_NAME=n; }
+    syncCertNames(n);
+    if(mode==='edit'&&n!==prev) toast('이름을 저장했어요');
+    renderHome();
   };
-  const stb=$('#st'); if(stb) stb.onclick=start;
-  const chg=$('#nmChg');
-  if(chg) chg.onclick=()=>{
-    const el=$('#nm'); if(!el) return;
-    el.hidden=false; el.value=LEGACY_NAME;
-    const val=$('#nmVal'); if(val) val.hidden=true; chg.hidden=true;
-    el.focus(); try{ el.setSelectionRange(el.value.length,el.value.length); }catch(e){}
-  };
-  const nm=$('#nm'); if(nm){
-    nm.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); start(); } });
-    nm.addEventListener('change',()=>{   /* 이름을 고친 뒤 시험을 시작하지 않고 나가도 바로 저장 */
-      const v=nm.value.trim().slice(0,20);
-      if(v&&v!==LEGACY_NAME){ try{ localStorage.setItem('v500n',v); }catch(e){} LEGACY_NAME=v; syncCertNames(v); }
-    });
+  const stb=$('#st'); if(stb) stb.onclick=submit;
+  const nm=$('#nm');
+  if(nm){
+    nm.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); submit(); } });
+    if(!LEGACY_NAME) nm.focus();   /* 이름이 아직 없을 때만 자동 포커스(키보드) */
   }
-  if(nm && !LEGACY_NAME) nm.focus();   /* 이름이 아직 없을 때만 자동 포커스(키보드) */
 }
 
 /* ---------- 잠금 안내 ---------- */
@@ -1398,7 +1403,7 @@ function finishExam(){
     '<button type="button" class="b" id="bk">'+IC.back+' 전체 Day</button>';
   app.innerHTML=h;
   const goRv=$('#goRv'); if(goRv) goRv.onclick=()=>startReview();
-  const rt=$('#rt'); if(rt) rt.onclick=()=>intro(E.d);
+  const rt=$('#rt'); if(rt) rt.onclick=()=>startDay(E.d);
   const bk=$('#bk'); if(bk) bk.onclick=()=>renderHome();
 }
 
@@ -2143,7 +2148,7 @@ window.addEventListener('resize',()=>{
 
 /* ---------- 시작 ---------- */
 evalTiers(true);
-renderHome();
+if(LEGACY_NAME) renderHome(); else renderGuide('onboard');   /* 최초 1회만 시험 안내 + 이름 입력 */
 scheduleDuePoll();
 </script>
 </body>
