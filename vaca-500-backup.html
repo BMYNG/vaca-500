@@ -892,7 +892,7 @@ function raiseTier(d,t){ if(tierVal(t)>tierVal(TIERT[d])){ TIERT[d]=t; saveTier(
    기존 키(v500n·v500_s2_scores·v500_s2_cert·v500_s2_tier·v500_s2_review·구 v500*)는 지우지 않고 보존한다. */
 const DSTAGES={
   1:{n:1,kind:'wrong',wait:'바로',waitMs:0,title:'1단계(틀린 것만 복습)',short:'1단계 틀린 것만',what:'첫 학습에서 틀린 단어만 다시 풀어요.',goal:'오답 0개 → 2단계(10분 후 전체 40개)'},
-  2:{n:2,kind:'full',wait:'10분 후',waitMs:10*60*1000,title:'2단계(전체 복습)',short:'2단계 전체 40개',what:'Day 전체 40문제를 다시 풀어요.',goal:'40/40 → 3단계 건너뛰고 4단계 · 오답 있으면 3단계(1시간 후)'},
+  2:{n:2,kind:'full',wait:'10분 후',waitMs:10*60*1000,title:'2단계(전체 복습)',short:'2단계 전체 40개',what:'Day 전체 40문제를 다시 풀어요.',goal:'40/40 → 4단계 직행 · 오답 → 3단계(1시간)'},
   3:{n:3,kind:'wrong',wait:'1시간 후',waitMs:60*60*1000,title:'3단계(틀린 것만 복습)',short:'3단계 틀린 것만',what:'2단계에서 틀린 단어만 다시 풀어요.',goal:'오답 0개 → 4단계(24시간 후 전체 40개)'},
   4:{n:4,kind:'full',wait:'24시간 후',waitMs:24*60*60*1000,title:'4단계(전체 40개)',short:'4단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞혀야 기본 카드!',goal:'40/40 → 기본 카드 + 다음 Day 열림 · 5단계(3일 후)'},
   5:{n:5,kind:'full',wait:'3일 후',waitMs:3*24*60*60*1000,title:'5단계(전체 40개)',short:'5단계 전체 40개',what:'Day 전체 40문제 — 40/40을 맞히면 골드 카드!',goal:'40/40 → 골드 카드 · 6단계(7일 후)'},
