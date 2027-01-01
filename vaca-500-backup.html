@@ -581,13 +581,17 @@ body.flip-on #ft{display:none}
 @keyframes bdbr{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
 .bd.br{animation:bdbr 3.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.bd.br{animation:none}}
-/* 홈: 작은 '동료: Rex ▾' 버튼 */
-.bdrow{display:flex;justify-content:flex-end;margin:-8px 0 10px}
-.bdbtn{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(20,33,61,.06);line-height:1.2;-webkit-tap-highlight-color:transparent}
+/* 상단 헤더(홈·복습·도감): 제목 오른쪽 빈 공간에 작은 '[얼굴]' 아이콘 버튼 하나 (이름·문구 없음) */
+.hdmain{flex:1;min-width:0}
+.hdrow{display:flex;align-items:center;gap:8px}
+.hdrow h1{white-space:nowrap;line-height:1.25}
+.bdbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto;width:40px;height:40px;padding:4px;background:var(--card);border:1px solid var(--ln);border-radius:13px;box-shadow:0 2px 8px rgba(20,33,61,.06);line-height:1;-webkit-tap-highlight-color:transparent}
 .bdbtn:active{transform:scale(.97)}
-.bdbtn b{font-weight:800}
-.bdbtn .car{color:var(--sub);font-size:11px;margin-left:-2px}
 .bdm{--bs:30px;border-radius:9px;box-shadow:0 0 0 1px var(--ln)}
+/* 도감(다크) 헤더: 어두운 배경에 맞춘 버튼 */
+.vault .bdbtn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);box-shadow:none}
+.vault .bdm{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+@media (max-width:345px){.vhd{gap:6px;padding:0 4px 12px}.vhd .vhemb{width:38px;height:38px;border-radius:11px}.vhd .vsub{font-size:9px;letter-spacing:.04em}.vhd .bdbtn{width:36px;height:36px;padding:3px}.vhd .bdm{--bs:28px}}
 /* 퀴즈 상단: 52px 얼굴 초상화 (진행바·타이머와 겹치지 않는 top 줄) */
 .bdq{--bs:52px;border-radius:15px;background-color:#fff;box-shadow:0 0 0 1.5px var(--ln),0 3px 8px rgba(20,33,61,.08)}
 /* 동료 선택 모달 (2×5) */
@@ -1367,8 +1371,7 @@ function renderHome(keepScroll){
   view='home'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
   const st=flowStats(now);
-  let h='<div class="hd"><div class="lg">'+IC.book+'</div><div><h1>필수 동사 500</h1><p class="s">하루 20개 · 25일 · 문제당 15초(유형 3은 30초)</p></div></div>';
-  h+=buddyHomeRow();
+  let h='<div class="hd"><div class="lg">'+IC.book+'</div><div class="hdmain"><div class="hdrow"><h1>필수 동사 500</h1>'+buddyFaceBtn()+'</div><p class="s">하루 20개 · 25일 · 문제당 15초(유형 3은 30초)</p></div></div>';
   h+=summaryCard(st);
   /* 다이아 카드를 1장 이상 보유하면 — 지금 복습하기 요약 카드 바로 아래 · 안내 배너 위
      첫 학습을 마친 모든 Day 단어를 랜덤 뒤집기 카드로(다른 의미·파생어 포함) */
@@ -1400,7 +1403,7 @@ function renderHome(keepScroll){
   app.innerHTML=h;
   setNav(true,'study');
   if(!keepScroll) scrollTop();
-  buddyMountHome();
+  buddyMountAll();
   const g=$('#rvGo'); if(g) g.onclick=()=>startDueReview();
   const bgg=$('#guideOpen'); if(bgg) bgg.onclick=()=>renderGuide('edit');
   const fg=$('#flipGo'); if(fg) fg.onclick=()=>startFlip('home');
@@ -1489,7 +1492,7 @@ function renderReviewTab(keepScroll){
   view='reviewTab'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
   const st=flowStats(now);
-  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div><h1>복습</h1><p class="s">Day 단위 6단계 · 1·3단계는 틀린 것만, 2·4·5·6단계는 전체 40개</p></div></div>';
+  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div class="hdmain"><div class="hdrow"><h1>복습</h1>'+buddyFaceBtn()+'</div><p class="s">Day 단위 6단계 · 1·3단계는 틀린 것만, 2·4·5·6단계는 전체 40개</p></div></div>';
   h+=summaryCard(st);
   const list=[]; for(let d=1;d<=25;d++){ const f=DF[d]; if(f&&f.firstDone&&(f.stage|0)>=1&&(f.stage|0)<=6) list.push(d); }
   if(!list.length){
@@ -1516,6 +1519,7 @@ function renderReviewTab(keepScroll){
   app.innerHTML=h;
   setNav(true,'review');
   if(!keepScroll) scrollTop();
+  buddyMountAll();
   const go=$('#rvGo'); if(go) go.onclick=()=>startDueReview();
   app.querySelectorAll('[data-go]').forEach(b=>{ b.onclick=()=>{ const d=+b.dataset.go; startDay(d); }; });
   DUE_SIG=dueSignature();
@@ -1984,7 +1988,7 @@ function renderDexTab(){
   let next=0; for(let d=1;d<=25;d++){ if(!hasCard(d)){ next=d; break; } }
   scrollTop();
   let h='<div class="vault">';
-  h+='<div class="vhd"><div class="vhemb">'+IC.crest+'</div><div><h1>수집 도감</h1><p class="vsub">법모영 <i>|</i> TRUE GROWTH LAB</p></div><div class="vcount"><b>'+got+'</b><span>/25</span><em>수집</em></div></div>';
+  h+='<div class="vhd"><div class="vhemb">'+IC.crest+'</div><div><h1>수집 도감</h1><p class="vsub">법모영 <i>|</i> TRUE GROWTH LAB</p></div><div class="vcount"><b>'+got+'</b><span>/25</span><em>수집</em></div>'+buddyFaceBtn()+'</div>';
   h+='<div class="vhero"><div class="vsegs">';
   for(let t=1;t<=5;t++){ h+='<div class="vseg">'; for(let i=0;i<5;i++){ const d=(t-1)*5+i+1; h+='<i class="'+(hasCard(d)?'on':'')+'" style="--g:'+DAYS[d].glow+'"></i>'; } h+='</div>'; }
   h+='</div><div class="vheroline"><span>'+got+' / 25 수집 · <b class="vgold">골드 '+goldN+'</b> · <b class="vdia">다이아 '+diaN+'</b></span>'+(next?('<span class="vnext">다음 카드 · DAY '+next+' '+esc(DAYS[next].g)+'</span>'):'<span class="vnext">25장 모두 수집 완료!</span>')+'</div></div>';
@@ -1999,6 +2003,7 @@ function renderDexTab(){
   h+='</div>';
   app.innerHTML=h;
   setNav(true,'dex');
+  buddyMountAll();
   app.querySelectorAll('.dcard').forEach(b=>{
     b.onclick=()=>{
       const d=+b.dataset.day;
@@ -2548,15 +2553,14 @@ function bdHappy(el,ms){
   bdPaint(el,'happy');
   if(el.__bd) el.__bd.happyT=setTimeout(()=>{ if(el.isConnected && el.dataset.bstate==='happy') bdPaint(el,'normal'); }, Math.max(60,ms||850));
 }
-function buddyHomeRow(){
+function buddyFaceBtn(){
   const b=buddyObj(BUDDY_IDX);
-  return '<div class="bdrow"><button type="button" class="bdbtn" id="bdOpen" aria-label="동료 바꾸기 · 현재 '+esc(b.name)+'">'+
-    '<span class="bd bdm" id="bdHome" data-bidx="'+BUDDY_IDX+'" data-bstate="normal" aria-hidden="true"></span>'+
-    '<span>동료: <b>'+esc(b.name)+'</b></span><span class="car" aria-hidden="true">▾</span></button></div>';
+  return '<button type="button" class="bdbtn" data-bd-open="1" aria-label="동료 선택: '+esc(b.name)+'">'+
+    '<span class="bd bdm" data-bd-face="1" data-bidx="'+BUDDY_IDX+'" data-bstate="normal" aria-hidden="true"></span></button>';
 }
-function buddyMountHome(){
-  const bh=$('#bdHome'); if(bh) bdMount(bh,BUDDY_IDX);
-  const bo=$('#bdOpen'); if(bo) bo.onclick=openBuddyPicker;
+function buddyMountAll(){
+  document.querySelectorAll('[data-bd-face]').forEach(el=>{ if(el.dataset.buddyLive!=='1') bdMount(el,+el.dataset.bidx||BUDDY_IDX); });
+  document.querySelectorAll('[data-bd-open]').forEach(el=>{ el.onclick=openBuddyPicker; });
 }
 function openBuddyPicker(){
   let sel=BUDDY_IDX;
@@ -2600,6 +2604,8 @@ function openBuddyPicker(){
     saveBuddy(sel);
     closeModal();
     if(view==='home') renderHome(true);
+    else if(view==='reviewTab') renderReviewTab(true);
+    else if(view==='dex'){ const sy=(window.scrollY||0); renderDexTab(); window.scrollTo(0,sy); }
     toast('동료를 '+buddyObj(sel).name+'로 저장했어요');
   };
   const sb=$('#bdSave'); if(sb) sb.onclick=save;
