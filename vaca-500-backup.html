@@ -85,9 +85,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nx:disabled{opacity:.4;box-shadow:none;cursor:default}
 .nx2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--card);color:var(--ac);border:1.5px solid var(--ac);border-radius:14px;padding:14px;font-weight:700;font-size:16px;margin-top:10px;box-sizing:border-box}
 /* 진행 */
-.top{display:flex;justify-content:space-between;align-items:center;min-height:42px;gap:10px}
-.top .s{font-size:14px;min-width:0;overflow-wrap:anywhere}
-.topr{display:flex;gap:10px;align-items:center;flex:none}
+.top{display:flex;align-items:center;min-height:40px;gap:8px}
+.top .qleft{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.top .s{font-size:14px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .qn{flex:none;font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pb{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin:6px 0 16px}
 .pb i{display:block;height:100%;background:var(--ac);border-radius:8px;transition:width .2s ease}
 .q{color:var(--sub);margin:0 0 6px;font-size:14px}
@@ -109,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .o:disabled{cursor:default;opacity:1}
 .sp{width:44px;min-width:44px;border-radius:50%;background:var(--acl);border:0;display:grid;place-items:center;color:var(--ac);padding:0}
 .sp .svg{width:20px;height:20px}
-.topr .sp{height:40px;min-height:40px}
+.top .qleft .sp{height:40px;min-height:40px;flex:none}
 .sp.is-playing,.sp.sp-play{background:var(--ac);color:#fff}
 .hb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--acl);color:var(--ac);border:0;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;margin:-4px 0 12px}
 .hb .svg{width:18px;height:18px}
@@ -171,7 +172,7 @@ input{font:inherit;width:100%;box-sizing:border-box;padding:14px;border:1.5px so
 .srcd{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--acl);color:var(--ac);vertical-align:1px;white-space:nowrap}
 /* 복습 탭 */
 .tiers{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
-.tier{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:0 0 12px}
+.tier{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:0 0 12px}#app>.tier:last-child{margin-bottom:0}
 .tierhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tierhd h2{font-size:17px;margin:0}
 .chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
@@ -218,8 +219,8 @@ body.m-open{overflow:hidden}
 .nb.on{color:var(--ac)}
 .nb.on::after{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
 .bdg{font-style:normal;font-size:11px;font-weight:800;background:var(--no);color:#fff;border-radius:999px;padding:1px 6px;line-height:1.4;min-width:18px;text-align:center}
-body.has-nav #app{padding-bottom:100px}
-body.has-nav #ft{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.has-nav #app{padding-bottom:24px}
+body.has-nav #ft{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 #ft{text-align:center;color:var(--sub);font-weight:600;padding:4px 0 28px;font-size:13px}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:#14213d;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;z-index:120;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -235,8 +236,8 @@ body.dex-on .nb.on{color:#8fd8ff}
 body.dex-on .nb.on::after{background:#8fd8ff}
 body.dex-on .cnt{background:rgba(255,209,102,.14);color:#ffd166}
 body.dex-on #toast{background:#f5d788;color:#1d1403;font-weight:800}
-.vault{margin:-18px -16px 0;padding:20px 11px 30px;min-height:100vh;color:#e8eefc;background:radial-gradient(95% 30% at 50% 0%,rgba(56,189,248,.16),transparent 62%),radial-gradient(55% 22% at 100% 16%,rgba(232,121,249,.11),transparent 72%),radial-gradient(60% 26% at 0% 36%,rgba(255,209,102,.07),transparent 72%),linear-gradient(180deg,#070c17 0%,#05080f 42%,#060a14 100%)}
-.vhd{display:flex;align-items:center;gap:10px;padding:0 6px 12px}
+.vault{margin:-18px -16px 0;padding:20px 11px 0;min-height:100vh;color:#e8eefc;background:radial-gradient(95% 30% at 50% 0%,rgba(56,189,248,.16),transparent 62%),radial-gradient(55% 22% at 100% 16%,rgba(232,121,249,.11),transparent 72%),radial-gradient(60% 26% at 0% 36%,rgba(255,209,102,.07),transparent 72%),linear-gradient(180deg,#070c17 0%,#05080f 42%,#060a14 100%)}
+.vhd{display:flex;align-items:center;gap:10px;padding:0 5px 12px}
 .vhemb{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;color:#ffd166;background:linear-gradient(150deg,rgba(255,209,102,.24),rgba(232,121,249,.16));border:1px solid rgba(255,209,102,.42);box-shadow:0 0 18px rgba(255,209,102,.2)}
 .vhemb .svg{width:24px;height:24px}
 .vhd h1{font-size:22px;font-weight:900;margin:0;letter-spacing:-.01em;line-height:1.2;color:#fff;text-shadow:0 0 18px rgba(255,209,102,.35)}
@@ -592,8 +593,7 @@ body.flip-on #ft{display:none}
 .vault .bdbtn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);box-shadow:none}
 .vault .bdm{box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 @media (max-width:345px){.vhd{gap:6px;padding:0 4px 12px}.vhd .vhemb{width:38px;height:38px;border-radius:11px}.vhd .vsub{font-size:9px;letter-spacing:.04em}.vhd .bdbtn{width:36px;height:36px;padding:3px}.vhd .bdm{--bs:28px}}
-/* 퀴즈 상단: 52px 얼굴 초상화 (진행바·타이머와 겹치지 않는 top 줄) */
-.bdq{--bs:52px;border-radius:15px;background-color:#fff;box-shadow:0 0 0 1.5px var(--ln),0 3px 8px rgba(20,33,61,.08)}
+/* 퀴즈 상단 [얼굴]: 홈·복습·도감과 같은 .bdbtn(40×40 · rounded 13px) + .bdm(30px) 그대로 — 추가 규칙 없음 */
 /* 동료 선택 모달 (2×5) */
 .bdsub{font-size:13px;color:var(--sub);margin:2px 0 10px;line-height:1.45}
 .bdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1371,7 +1371,7 @@ function renderHome(keepScroll){
   view='home'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
   const st=flowStats(now);
-  let h='<div class="hd"><div class="lg">'+IC.book+'</div><div class="hdmain"><div class="hdrow"><h1>필수 동사 500</h1>'+buddyFaceBtn()+'</div><p class="s">하루 20개 · 25일 · 문제당 15초(유형 3은 30초)</p></div></div>';
+  let h='<div class="hd"><div class="lg">'+IC.book+'</div><div class="hdmain"><div class="hdrow"><h1>필수 동사 500</h1>'+buddyFaceBtn()+'</div><p class="s">하루 20개 · 25일</p></div></div>';
   h+=summaryCard(st);
   /* 다이아 카드를 1장 이상 보유하면 — 지금 복습하기 요약 카드 바로 아래 · 안내 배너 위
      첫 학습을 마친 모든 Day 단어를 랜덤 뒤집기 카드로(다른 의미·파생어 포함) */
@@ -1492,7 +1492,7 @@ function renderReviewTab(keepScroll){
   view='reviewTab'; EX=null; RS=null; clearTimer(); NOTICE_DAY=0;
   const now=Date.now();
   const st=flowStats(now);
-  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div class="hdmain"><div class="hdrow"><h1>복습</h1>'+buddyFaceBtn()+'</div><p class="s">Day 단위 6단계 · 1·3단계는 틀린 것만, 2·4·5·6단계는 전체 40개</p></div></div>';
+  let h='<div class="hd"><div class="lg">'+IC.repeat+'</div><div class="hdmain"><div class="hdrow"><h1>복습</h1>'+buddyFaceBtn()+'</div><p class="s">기본 · 골드 · 다이아 카드를 모아 보자!</p></div></div>';
   h+=summaryCard(st);
   const list=[]; for(let d=1;d<=25;d++){ const f=DF[d]; if(f&&f.firstDone&&(f.stage|0)>=1&&(f.stage|0)<=6) list.push(d); }
   if(!list.length){
@@ -1568,7 +1568,7 @@ function drawExam(){
   z.o.forEach((o,j)=>{
     optHtml+='<div class="orow"><button type="button" class="o'+(E.pick[myI]===j?' sel':'')+'" data-j="'+j+'"><b>'+L[j]+'</b>'+esc(o)+'</button>'+(k!==0?sp(o):'')+'</div>';
   });
-  app.innerHTML='<div class="top"><span class="s">Day '+E.d+' · '+examMeta(E)+'</span><span class="topr"><span class="bd bdq" id="bdQuiz" data-bidx="'+BUDDY_IDX+'" data-bstate="normal" role="img" aria-label="동료 '+esc(buddyObj(BUDDY_IDX).name)+'"></span><b>'+(pos+1)+' / '+grp.length+'</b>'+(k===0?sp(z.t):'')+'</span></div>'+
+  app.innerHTML='<div class="top"><div class="qleft"><span class="s">Day '+E.d+' · '+examMeta(E)+'</span><b class="qn">'+(pos+1)+' / '+grp.length+'</b>'+(k===0?sp(z.t):'')+'</div><span class="bdbtn" role="img" aria-label="동료 '+esc(buddyObj(BUDDY_IDX).name)+'"><span class="bd bdm" id="bdQuiz" data-bidx="'+BUDDY_IDX+'" data-bstate="normal" aria-hidden="true"></span></span></div>'+
     '<div class="pb"><i style="width:'+Math.round(pos/grp.length*100)+'%"></i></div>'+
     '<div class="tmr" id="tmr">'+IC.clock+'<span id="sec">'+T+'초</span><div class="tb"><i id="tbar"></i></div></div>'+
     '<p class="q">'+QL[k]+'</p>'+
