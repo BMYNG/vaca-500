@@ -966,7 +966,7 @@ function migrateFlow(){
       registerDiamondWords(d,now);
       ch=true;
     } else if(t==='gold'){
-      DF[d]=mkFlow(6,now,[],true,(s===100?s:100),1); ch=true;
+      DF[d]=mkFlow(6,now+DSTAGES[6].waitMs,[],true,(s===100?s:100),1); ch=true;   /* 골드 이관 → 6단계는 7일 대기 후 도전 */
     } else if(certified){
       DF[d]=mkFlow(5,now+DSTAGES[5].waitMs,[],true,(s===100?s:100),1); ch=true;
     } else if(s!==undefined && s!==null){
@@ -978,7 +978,7 @@ function migrateFlow(){
   for(let d=1;d<=25;d++){
     const f=DF[d]; if(!f||!f.firstDone) continue;
     if(TIERT[d]==='diamond' && (f.stage|0)<7){ f.stage=7; f.dueAt=0; f.wrongIds=[]; registerDiamondWords(d,now); ch=true; }
-    else if(TIERT[d]==='gold' && (f.stage|0)<6){ f.stage=6; f.dueAt=now; f.wrongIds=[]; ch=true; }
+    else if(TIERT[d]==='gold' && (f.stage|0)<6){ f.stage=6; f.dueAt=now+DSTAGES[6].waitMs; f.wrongIds=[]; ch=true; }   /* 골드 이관 → 6단계는 7일 대기 후 도전 */
   }
   if(ch){ saveDF(); try{ localStorage.setItem(TIER_KEY,JSON.stringify(TIERT)); }catch(e){} }
 }
