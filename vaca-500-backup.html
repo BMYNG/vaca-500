@@ -561,7 +561,11 @@ body.flip-on #ft{display:none}
 .stguide li span{display:block;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
 .stguide li em{font-style:normal;color:var(--ink);font-weight:600}
 .stguide li i{font-style:normal;white-space:nowrap}
-@media (max-width:380px){.stguide{padding-left:18px}.stguide li{font-size:13px;letter-spacing:-.02em}}
+.stguide li em .cc{display:inline;font-style:normal;white-space:nowrap;border-radius:6px;padding:1px 5px;font-size:.92em;letter-spacing:-.02em;font-weight:800;border:1px solid var(--cc-b);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.stguide li em .cc.c-base{color:#166534;background:#DCFCE7;--cc-b:#4ADE80}
+.stguide li em .cc.c-gold{color:#92400E;background:#FEF3C7;--cc-b:#F59E0B}
+.stguide li em .cc.c-dia{color:#075985;background:#E0F2FE;--cc-b:#38BDF8}
+@media (max-width:380px){.stguide{padding-left:18px}.stguide li{font-size:13px;letter-spacing:-.03em}.stguide li em{font-size:12.5px}.stguide li em .cc{padding:0 3px;font-size:12px;border:0;box-shadow:inset 0 0 0 1.5px var(--cc-b)}}
 .daycard p{margin:6px 0}
 .daycard .dw{font-size:15.5px;line-height:1.6;margin:6px 0 10px}
 .dcardline{margin-top:8px}
@@ -1478,7 +1482,7 @@ function renderReviewTab(keepScroll){
     h+='</div></section>';
   }
   h+='<section class="tier" aria-label="Day 복습 6단계 안내"><div class="tierhd"><span class="chip is-long">복습 6단계</span><h2>단계 한눈에</h2></div><ol class="stguide">'+
-    [1,2,3,4,5,6].map(n=>{ const m=DSTAGES[n], g=SGUIDE[n]; return '<li><b>'+esc(m.title)+'</b><span>'+esc(g[0])+'<br><em>'+esc(g[1])+(g[2]?' <i>('+esc(g[2])+')</i>':'')+'</em></span></li>'; }).join('')+
+    [1,2,3,4,5,6].map(n=>{ const m=DSTAGES[n], g=SGUIDE[n], cc={'기본 카드':'c-base','골드 카드':'c-gold','다이아 카드':'c-dia'}; return '<li><b>'+esc(m.title)+'</b><span>'+esc(g[0])+'<br><em>'+esc(g[1]).replace(/기본 카드|골드 카드|다이아 카드/g,t=>'<span class="cc '+cc[t]+'">'+t+'</span>')+(g[2]?' <i>('+esc(g[2])+')</i>':'')+'</em></span></li>'; }).join('')+
   '</ol><p class="tfoot">2·4·5·6단계는 전체 40문제예요. 4·5·6단계에서 틀리면 등급은 그대로이고 <b>언제든 즉시 다시 도전</b>할 수 있어요.</p></section>';
   app.innerHTML=h;
   setNav(true,'review');
